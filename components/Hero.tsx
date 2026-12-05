@@ -317,9 +317,6 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
                   <CheckCircle2 size={16} color="var(--accent-purple)" /> {ui.hero.badgeML}
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
-                  <CheckCircle2 size={16} color="var(--accent-emerald)" /> {ui.hero.badgeIoT}
-                </div>
-                <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", fontSize: "0.8rem", color: "var(--text-muted)" }}>
                   <CheckCircle2 size={16} color="var(--accent-blue)" /> {ui.hero.badgeFullstack}
                 </div>
               </div>

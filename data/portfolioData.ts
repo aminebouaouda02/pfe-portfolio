@@ -108,7 +108,6 @@ export interface PortfolioData {
       headlineAccent: string;
       badgeDistributed: string;
       badgeML: string;
-      badgeIoT: string;
       badgeFullstack: string;
       runCliBtn: string;
       liveClockCity: string;
@@ -121,7 +120,6 @@ export interface PortfolioData {
       subtitle: string;
       filterAll: string;
       filterData: string;
-      filterIot: string;
       filterSystems: string;
       filterFullstack: string;
       featuredBadge: string;
@@ -208,10 +206,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       role: "Aspiring AI Engineer | Master's in Big Data & IoT @ ENSAM Casablanca",
       statusBadge: "Master's @ ENSAM Casablanca • Open to a 6-month PFE internship in Data & AI — Feb 2027",
       location: "Casablanca, Morocco",
-      email: "bouaouda.amine@ensam-casa.ma",
+      email: "aminebouaouda4@gmail.com",
       github: "https://github.com/aminebouaouda02",
       linkedin: "https://www.linkedin.com/in/amine-bouaouda",
-      bio: "Master's student in Big Data & Internet of Things (BDIoT) at ENSAM Casablanca, focused on Data Engineering and applied AI. I build end-to-end systems: real-time Big Data pipelines (Kafka, Spark, Hadoop), machine-learning models (Transformers, anomaly detection), and LLM applications such as a modular RAG assistant — always tested, documented, and shipped in small verified steps.",
+      bio: "Master's student in Big Data & Internet of Things (BDIoT) at ENSAM Casablanca, focused on Data Engineering and applied AI. I build end-to-end systems: real-time Big Data pipelines (Kafka, Spark, Hadoop), machine-learning models (Transformers, anomaly detection), and deployed LLM systems — an autonomous Text-to-SQL agent, an internship observatory running on Microsoft Azure, and a legal RAG assistant over the Moroccan Labor Code — always tested, documented, and shipped in small verified steps.",
       resumeUrl: "/cv-amine-bouaouda.pdf",
       taglineGreeting: "Salam! I'm",
       avatar: "/avatar.jpg",
@@ -226,7 +224,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       titleAccent: "Right Now",
       subtitle: "A living snapshot of what I'm learning, building, and exploring beyond deadlines.",
       focusTitle: "PFE Internship Search & Applied AI",
-      focusDesc: "Final year of the Big Data & IoT Master's at ENSAM Casablanca. I am looking for a 6-month end-of-studies (PFE) internship in Data & AI starting February 2027, while building portfolio-grade projects: a modular RAG assistant and a connected-vehicle Big Data platform.",
+      focusDesc: "Final year of the Big Data & IoT Master's at ENSAM Casablanca. I am looking for a 6-month end-of-studies (PFE) internship in Data & AI starting February 2027, while shipping deployed, portfolio-grade systems: an agentic Text-to-SQL analyst, a live internship observatory on Microsoft Azure, and a legal RAG assistant.",
       exploringTitle: "Curiosity Radar",
       exploringItems: [
         { name: "Vision Language Models", tag: "OpenCV University — certified Nov 2026" },
@@ -249,7 +247,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       { value: "ENSAM", label: "Master BDIoT", sub: "Top engineering school in Morocco" },
       { value: "63,257", label: "Arabic Reviews Classified", sub: "LABR — AraBERT vs MARBERTv2" },
       { value: "PFE", label: "Enterprise Software", sub: "Flutter & Laravel shipped for GM-Soft" },
-      { value: "10,080", label: "IoT Telemetry Readings", sub: "Anomaly detection — Isolation Forest, F1 0.277" },
+      { value: "1,325", label: "Internship Offers Indexed", sub: "PFE Radar — live on Microsoft Azure" },
     ],
 
     skillCategories: [
@@ -262,6 +260,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           { name: "NoSQL & PostgreSQL / MySQL", level: 88 },
           { name: "Data Ingestion & Pipelines", level: 86 },
           { name: "Distributed Storage & Analytics", level: 88 },
+          { name: "Power BI", level: 80 },
         ],
       },
       {
@@ -270,6 +269,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         skills: [
           { name: "Python (Data Analysis & ML)", level: 92 },
           { name: "RAG & LLM Applications (Groq, Pinecone)", level: 85 },
+          { name: "Agentic AI & LLM Agents (Text-to-SQL, RAG)", level: 85 },
           { name: "Transformers & NLP (Hugging Face)", level: 82 },
           { name: "scikit-learn & Model Evaluation", level: 84 },
           { name: "Model Integration & APIs", level: 85 },
@@ -287,13 +287,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         ],
       },
       {
-        title: "Infrastructure, IoT & Cloud",
+        title: "Infrastructure & Cloud",
         iconName: "Server",
         skills: [
           { name: "Docker Containerization", level: 90 },
           { name: "Linux & Shell Scripting", level: 92 },
-          { name: "MQTT & IoT Data Pipelines", level: 82 },
           { name: "Git & GitHub CI/CD", level: 92 },
+          { name: "Microsoft Azure — Real Deployment (VM, AI Search, Functions, Key Vault, Monitor)", level: 80 },
           { name: "AWS Cloud Fundamentals", level: 78 },
         ],
       },
@@ -301,24 +301,108 @@ export const portfolioData: Record<Locale, PortfolioData> = {
 
     projects: [
       {
-        id: "modular-rag-assistant",
-        title: "Modular RAG Assistant",
+        id: "text2sql-data-agent",
+        title: "Text-to-SQL AI Agent — Agentic AI",
         category: "data",
         featured: true,
-        summary: "Retrieval-Augmented Generation assistant over PDF documents: grounded answers with page-level citations, an evaluation harness, and 40 automated tests.",
+        summary: "Autonomous agent that turns natural-language questions into SQL: it validates the query (SELECT-only), executes it read-only on PostgreSQL, corrects itself on error, and picks the right chart — 96% execution accuracy on a 25-question evaluation set.",
         description:
-          "A modular RAG system that answers questions over PDF documents and cites its sources. PyMuPDF extracts text page by page, a chunker keeps source and page metadata, Google embeddings are indexed in Pinecone, and the top-matching chunks ground a Groq LLM answer returned with [file, p. N] citations. FastAPI backend with a chat web app (PDF upload, conversation history), offline fallback providers so the whole pipeline is testable, an 8-question evaluation set, a 40-test pytest suite, CI and Docker.",
-        tags: ["Python", "FastAPI", "RAG", "LLM (Groq)", "Pinecone", "Embeddings", "PyMuPDF", "pytest", "Docker"],
-        githubUrl: "https://github.com/aminebouaouda02/modular-rag-assistant",
-        image: "/projects/modular-rag-assistant.svg",
+          "An agentic Text-to-SQL analyst. Asked a question in plain language, the agent reads the database schema, generates SQL, passes it through a safety guard (single statement, SELECT-only, table whitelist), executes it against PostgreSQL opened read-only, and — if the database returns an error — feeds the error back and retries, up to 3 attempts. Results come back as a table plus a Plotly chart chosen from the result shape (line, bar or pie). Measured honestly: 96% execution accuracy on a 25-question evaluation set, 46 automated tests, deployed live as a Streamlit app backed by a FastAPI API.",
+        tags: ["Python", "Groq (Qwen)", "FastAPI", "Streamlit", "PostgreSQL", "Plotly"],
+        demoUrl: "http://130.110.246.177:8000",
+        githubUrl: "https://github.com/aminebouaouda02/text2sql-data-agent",
+        image: "/projects/text2sql-agent.png",
         highlights: [
-          "Answers grounded in retrieved chunks only, with [file, p. N] citations",
-          "Chunking with source/page metadata and overlap; per-page PDF extraction",
-          "Evaluation harness: hit@3, answer accuracy, citation rate, abstention",
-          "40 pytest tests, GitHub Actions CI, Docker image",
+          "Agentic loop: schema-aware generation, validation, execution, self-correction (max 3 attempts)",
+          "Safety by design: SELECT-only guard, read-only database role, statement timeout",
+          "96% execution accuracy measured on a 25-question evaluation set",
+          "46 automated tests; deployed live on PostgreSQL",
         ],
         challenge:
-          "Keeping the model honest: it only ever sees the retrieved chunks, and the evaluation set showed exactly where retrieval misses — measuring that openly mattered more than a demo that always looks right.",
+          "Making an LLM touch a database safely: the model proposes, but a deterministic guard and a read-only role decide — and the one remaining evaluation failure is a tie-ordering artifact, documented rather than hidden.",
+      },
+      {
+        id: "pfe-radar",
+        title: "PFE Radar — Internship Observatory (Microsoft Azure)",
+        category: "data",
+        featured: true,
+        summary: "A live observatory of Moroccan internship offers: automated daily collection from public sources, keyword-based skill extraction and a searchable dashboard — 1,325 offers, deployed on Microsoft Azure.",
+        description:
+          "PFE Radar collects public internship offers in Morocco on its own — no manual input — extracts the skills each offer asks for with a keyword engine (59 canonical skills), and serves them through a FastAPI API and dashboard. It runs on Microsoft Azure: a virtual machine hosts the app and PostgreSQL, Azure AI Search powers relevance search with a silent SQL fallback, an Azure Function triggers the daily maintenance chain, backups land in Blob Storage, secrets live in Key Vault behind a managed identity, and Azure Monitor watches availability. 1,325 offers in production, 100 automated tests.",
+        tags: ["Python", "FastAPI", "PostgreSQL", "Microsoft Azure"],
+        demoUrl: "http://68.210.144.14:8000",
+        githubUrl: "https://github.com/aminebouaouda02/azure_pfe_RADAR",
+        image: "/projects/pfe-radar.png",
+        highlights: [
+          "1,325 real offers collected automatically from public sources",
+          "Daily chain on Azure: collection, search sync, blob backup, plus monitoring alerts",
+          "Azure AI Search with silent SQL fallback; secrets resolved from Key Vault via managed identity",
+          "100 automated tests, green locally and on the VM",
+        ],
+        challenge:
+          "Sources that fight back: one major site blocks every datacenter IP, so the design keeps only fully automated sources that the VM can reach itself — the frozen stock stays, collection continues where it is reliable.",
+      },
+      {
+        id: "legal-rag-assistant",
+        title: "Legal RAG Assistant — Moroccan Labor Code",
+        category: "data",
+        featured: true,
+        summary: "RAG assistant over the Moroccan Labor Code (Law 65-99): 578 articles indexed, answers grounded in the text with mandatory article citations, deployed live.",
+        description:
+          "A question-answering assistant over the full Moroccan Labor Code. The law is chunked by article — each chunk keeps its article number and page — and indexed in ChromaDB. Retrieval was upgraded to multilingual-e5 embeddings with a reranker, and the Groq LLM answers only from the retrieved articles, citing them; a test question on the trial period ranks Article 14 first and cites it. Deployed live as a Streamlit app, with an honest evaluation note: measured on a reference question set, retrieval quality is reported as-is, not dressed up.",
+        tags: ["Python", "RAG", "ChromaDB", "Groq", "Streamlit"],
+        demoUrl: "http://130.110.246.177:8501",
+        githubUrl: "https://github.com/aminebouaouda02/Assistant-Juridique-RAG-Code-du-Travail-Marocain-Loi-65-99-",
+        image: "/projects/legal-rag.png",
+        highlights: [
+          "578 articles of Law 65-99 indexed, chunked by article with source metadata",
+          "Upgraded retrieval: multilingual-e5 embeddings + reranker (Article 14 ranked #1 on the trial-period question)",
+          "Answers grounded in retrieved articles, with mandatory citations and a strict refusal when the text does not answer",
+          "Deployed live (Streamlit), with a fallback to the previous retrieval if the upgraded one fails",
+        ],
+        challenge:
+          "Legal text punishes vague retrieval: chunking had to follow the law's own structure — one chunk per article — so a citation always points at the exact article that answers the question.",
+      },
+      {
+        id: "vlm-balance-sheet-extraction",
+        title: "Balance-Sheet Extraction with Vision-Language Models",
+        category: "data",
+        featured: true,
+        summary: "Extracting a Moroccan balance sheet (CGNC format) into structured JSON with vision-language models: two models compared, 80 line items extracted, totals reconciled to a 0.00 DH difference.",
+        description:
+          "A computer-vision project that reads a scanned Moroccan balance sheet (SAFACAR NORD, CGNC layout) and turns it into structured JSON. Two vision-language models were compared head-to-head on the same document — a Nemotron vision model and Qwen 2.5-VL 7B — and their outputs validated line by line: 80 line items extracted with 100% precision on the evaluated sample, and the extracted totals reconcile exactly with the printed ones (0.00 DH difference). Built during the OpenCV University VLM Bootcamp (Certificate of Excellence, 100%).",
+        tags: ["Python", "VLM", "Nemotron", "Qwen-VL", "OpenCV", "JSON"],
+        githubUrl: "https://github.com/aminebouaouda02/Extraction_Bilans_using_VLM",
+        image: "/projects/vlm-extraction.svg",
+        highlights: [
+          "80 line items extracted from a real CGNC balance sheet into structured JSON",
+          "100% precision on the evaluated sample; totals reconciled to 0.00 DH",
+          "Two VLMs compared on the same document (Nemotron vs Qwen 2.5-VL 7B)",
+          "OpenCV University VLM Bootcamp project — Certificate of Excellence (100%)",
+        ],
+        challenge:
+          "A balance sheet is a grid, not a paragraph: the model has to keep every figure attached to the right line and column, because a single shifted cell silently breaks the totals — the reconciliation check is what makes the extraction trustworthy.",
+      },
+      {
+        id: "groq-chatbot",
+        title: "Groq Chatbot — AI Chatbot with Streaming",
+        category: "data",
+        featured: true,
+        summary: "A Groq-powered AI chatbot with a FastAPI backend and a streaming web UI: dual provider, model picker, thinking mode and PDF/text attachments — deployed live.",
+        description:
+          "A full chat application built on Groq's fast inference: token-by-token streaming answers, a model picker (Qwen, GPT-OSS and more), a dual-provider design — Groq by default, a free relay as a second provider with automatic one-shot fallback when it limits — a thinking mode with a collapsible reasoning panel, and file attachments (PDF/text up to 8 MB, text extracted server-side) so any model can answer questions about a document. FastAPI backend, stateless, deployed live.",
+        tags: ["Python", "FastAPI", "Groq", "LLM", "Streaming"],
+        demoUrl: "http://130.110.246.177:8502",
+        githubUrl: "https://github.com/aminebouaouda02/groq-chatbot",
+        image: "/projects/groq-chatbot.png",
+        highlights: [
+          "Streaming answers with a multi-model picker (Groq free catalog)",
+          "Dual provider with automatic fallback when the relay hits its limits",
+          "Thinking mode with a collapsible reasoning panel",
+          "PDF/text attachments (8 MB) read by every model; deployed live",
+        ],
+        challenge:
+          "Free tiers have sharp edges — per-day token budgets, consent-gated models, silent image drops: the design routes around each provider's limits instead of pretending they are not there.",
       },
       {
         id: "sellsight-big-data-platform",
@@ -361,24 +445,24 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Arabic's morphology and dialect mix: a model trained on Modern Standard Arabic reads formal text well, but book reviews slip into dialect — exactly why the dialect-trained MARBERTv2 belongs in the comparison.",
       },
       {
-        id: "iot-anomaly-detection",
-        title: "IoT Anomaly Detection",
+        id: "modular-rag-assistant",
+        title: "Modular RAG Assistant",
         category: "data",
         featured: true,
-        summary: "Machine-learning anomaly detection on sensor telemetry: 10,080 readings, a statistical baseline vs Isolation Forest, served by a FastAPI API and a dashboard.",
+        summary: "Retrieval-Augmented Generation assistant over PDF documents: grounded answers with page-level citations, an evaluation harness, and automated tests.",
         description:
-          "End-to-end data science project on synthetic industrial telemetry (temperature, humidity, vibration) with 404 labelled anomalies. After cleaning and feature engineering, a rolling z-score baseline (F1 0.154) is compared with an Isolation Forest model (F1 0.277) on a chronological split. Results are served through a FastAPI API, a Streamlit dashboard and a live MQTT scoring path, with tests and CI.",
-        tags: ["Python", "scikit-learn", "Isolation Forest", "FastAPI", "Streamlit", "MQTT", "pandas"],
-        githubUrl: "https://github.com/aminebouaouda02/iot-anomaly-detection",
-        image: "/projects/iot-anomaly-detection.png",
+          "A modular RAG system that answers questions over PDF documents and cites its sources. PyMuPDF extracts text page by page, a chunker keeps source and page metadata, Google embeddings are indexed in Pinecone, and the top-matching chunks ground a Groq LLM answer returned with [file, p. N] citations. FastAPI backend with a chat web app (PDF upload, conversation history), offline fallback providers so the whole pipeline is testable, an 8-question evaluation set, a pytest suite, CI and Docker.",
+        tags: ["Python", "FastAPI", "RAG", "LLM (Groq)", "Pinecone", "Embeddings", "PyMuPDF", "pytest", "Docker"],
+        githubUrl: "https://github.com/aminebouaouda02/modular-rag-assistant",
+        image: "/projects/modular-rag-assistant.svg",
         highlights: [
-          "10,080 telemetry readings with 404 labelled anomalies (spikes, drops, drifts, stuck sensors)",
-          "Rolling z-score baseline (F1 0.154) vs Isolation Forest (F1 0.277), chronological train/test split",
-          "FastAPI scoring API, Streamlit dashboard and live MQTT path",
-          "Tested with pytest and shipped with GitHub Actions CI",
+          "Answers grounded in retrieved chunks only, with [file, p. N] citations",
+          "Chunking with source/page metadata and overlap; per-page PDF extraction",
+          "Evaluation harness: hit@3, answer accuracy, citation rate, abstention",
+          "Pytest suite, GitHub Actions CI, Docker image",
         ],
         challenge:
-          "Detecting slow sensor drifts and stuck sensors — the anomaly types a simple threshold misses — without drowning the operator in false positives on the obvious spikes.",
+          "Keeping the model honest: it only ever sees the retrieved chunks, and the evaluation set showed exactly where retrieval misses — measuring that openly mattered more than a demo that always looks right.",
       },
       {
         id: "fleetsense",
@@ -461,7 +545,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         ],
         challenge:
           "Modelling the leave rules — balances, validation steps, roles — so a request can never skip a step or exceed a balance, consistently across the mobile app and the API.",
-      },
+      }
     ],
 
     timeline: [
@@ -590,11 +674,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         followMe: "Follow me:",
         codeFocus: "AI & ML, Big Data & IoT",
         codeMission: "Scalable distributed intelligence",
-        headlinePrefix: "Engineering Big Data, AI &",
-        headlineAccent: "Intelligent IoT Systems",
+        headlinePrefix: "Engineering Big Data &",
+        headlineAccent: "Applied AI Systems",
         badgeDistributed: "Distributed Systems",
         badgeML: "Machine Learning",
-        badgeIoT: "IoT Automation",
         badgeFullstack: "Full-Stack Architecture",
         runCliBtn: "Run CLI >_",
         liveClockCity: "Casablanca, Morocco 🇲🇦",
@@ -608,7 +691,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "A selection of production systems, real-time digital simulations, and distributed architecture projects.",
         filterAll: "All Projects",
         filterData: "Big Data & ML",
-        filterIot: "IoT & Embedded",
         filterSystems: "Systems & Simulation",
         filterFullstack: "Full-Stack Web",
         featuredBadge: "Featured",
@@ -624,7 +706,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Skills &",
         titleAccent: "Technologies",
         subtitle:
-          "A comprehensive overview of my toolchain across Big Data ecosystems, AI & Machine Learning, and embedded IoT architectures.",
+          "A comprehensive overview of my toolchain across Big Data ecosystems and AI & Machine Learning.",
         coreCount: "core competencies",
       },
       certifications: {
@@ -632,7 +714,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Certifications &",
         titleAccent: "Specializations",
         subtitle:
-          "Formal engineering credentials and verified competencies in distributed Big Data, machine learning pipelines, and IoT systems.",
+          "Formal engineering credentials and verified competencies in distributed Big Data and machine learning pipelines.",
       },
       timeline: {
         tag: "Career Journey",
@@ -700,10 +782,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       role: "Élève-Ingénieur IA & Big Data | Master BDIoT @ ENSAM Casablanca",
       statusBadge: "Master BDIoT @ ENSAM Casablanca • Ouvert à un stage PFE de 6 mois en Data & IA — fév. 2027",
       location: "Casablanca, Maroc",
-      email: "bouaouda.amine@ensam-casa.ma",
+      email: "aminebouaouda4@gmail.com",
       github: "https://github.com/aminebouaouda02",
       linkedin: "https://www.linkedin.com/in/amine-bouaouda",
-      bio: "Étudiant en Master Big Data & Internet of Things (BDIoT) à l'ENSAM Casablanca, spécialisé en ingénierie des données et IA appliquée. Je construis des systèmes complets : pipelines Big Data temps réel (Kafka, Spark, Hadoop), modèles de machine learning (Transformers, détection d'anomalies) et applications LLM comme un assistant RAG modulaire — toujours testés, documentés et livrés par petites étapes vérifiées.",
+      bio: "Étudiant en Master Big Data & Internet of Things (BDIoT) à l'ENSAM Casablanca, spécialisé en ingénierie des données et IA appliquée. Je construis des systèmes complets : pipelines Big Data temps réel (Kafka, Spark, Hadoop), modèles de machine learning (Transformers, détection d'anomalies) et systèmes LLM déployés — un agent Text-to-SQL autonome, un observatoire des offres de stage tournant sur Microsoft Azure et un assistant RAG juridique sur le Code du travail marocain — toujours testés, documentés et livrés par petites étapes vérifiées.",
       resumeUrl: "/cv-amine-bouaouda.pdf",
       taglineGreeting: "Salut ! Moi c'est",
       avatar: "/avatar.jpg",
@@ -718,7 +800,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       titleAccent: "En ce moment",
       subtitle: "Un instantané vivant de ce que j'apprends, construis et explore au-delà des délais.",
       focusTitle: "Recherche de stage PFE & IA appliquée",
-      focusDesc: "Dernière année du Master Big Data & IoT à l'ENSAM Casablanca. Je cherche un stage de fin d'études (PFE) de 6 mois en Data & IA à partir de février 2027, tout en construisant des projets de niveau portfolio : un assistant RAG modulaire et une plateforme Big Data pour véhicules connectés.",
+      focusDesc: "Dernière année du Master Big Data & IoT à l'ENSAM Casablanca. Je cherche un stage de fin d'études (PFE) de 6 mois en Data & IA à partir de février 2027, tout en livrant des systèmes déployés de niveau portfolio : un agent Text-to-SQL autonome, un observatoire des offres de stage en ligne sur Microsoft Azure et un assistant RAG juridique.",
       exploringTitle: "Radar de curiosité",
       exploringItems: [
         { name: "Modèles vision-langage (VLM)", tag: "OpenCV University — certifié en nov. 2026" },
@@ -741,7 +823,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       { value: "ENSAM", label: "Master BDIoT", sub: "Grande école d'ingénieurs à Casablanca" },
       { value: "63 257", label: "Avis en arabe classifiés", sub: "LABR — AraBERT contre MARBERTv2" },
       { value: "PFE", label: "Logiciel Entreprise", sub: "Solution Flutter & Laravel livrée à GM-Soft" },
-      { value: "10 080", label: "Mesures de télémétrie IoT", sub: "Détection d'anomalies — Isolation Forest, F1 0,277" },
+      { value: "1 325", label: "Offres de stage indexées", sub: "PFE Radar — en ligne sur Microsoft Azure" },
     ],
 
     skillCategories: [
@@ -754,6 +836,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           { name: "NoSQL & PostgreSQL / MySQL", level: 88 },
           { name: "Ingestion & Pipelines de Données", level: 86 },
           { name: "Stockage Distribué & Analytics", level: 88 },
+          { name: "Power BI", level: 80 },
         ],
       },
       {
@@ -762,6 +845,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         skills: [
           { name: "Python (Data Science & ML)", level: 92 },
           { name: "Applications RAG & LLM (Groq, Pinecone)", level: 85 },
+          { name: "IA Agentique & Agents LLM (Text-to-SQL, RAG)", level: 85 },
           { name: "Transformers & NLP (Hugging Face)", level: 82 },
           { name: "scikit-learn & Évaluation de Modèles", level: 84 },
           { name: "Déploiement de Modèles & APIs", level: 85 },
@@ -779,13 +863,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         ],
       },
       {
-        title: "Infrastructure, IoT & Cloud",
+        title: "Infrastructure & Cloud",
         iconName: "Server",
         skills: [
           { name: "Conteneurisation Docker", level: 90 },
           { name: "Linux & Scripting Shell", level: 92 },
-          { name: "MQTT & Pipelines de Données IoT", level: 82 },
           { name: "Git & CI/CD GitHub Actions", level: 92 },
+          { name: "Microsoft Azure — Déploiement Réel (VM, AI Search, Functions, Key Vault, Monitor)", level: 80 },
           { name: "Fondamentaux Cloud AWS", level: 78 },
         ],
       },
@@ -793,24 +877,108 @@ export const portfolioData: Record<Locale, PortfolioData> = {
 
     projects: [
       {
-        id: "modular-rag-assistant",
-        title: "Assistant RAG Modulaire",
+        id: "text2sql-data-agent",
+        title: "Agent IA Text-to-SQL — Agentic AI",
         category: "data",
         featured: true,
-        summary: "Assistant de Retrieval-Augmented Generation sur documents PDF : réponses ancrées avec citations par page, harnais d'évaluation et 40 tests automatisés.",
+        summary: "Agent autonome qui transforme des questions en langage naturel en SQL : il valide la requête (SELECT uniquement), l'exécute en lecture seule sur PostgreSQL, se corrige en cas d'erreur et choisit le bon graphique — 96 % d'exactitude d'exécution sur un jeu d'évaluation de 25 questions.",
         description:
-          "Un système RAG modulaire qui répond aux questions sur des documents PDF en citant ses sources. PyMuPDF extrait le texte page par page, un découpeur conserve les métadonnées source et page, les embeddings Google sont indexés dans Pinecone, et les passages les plus proches ancrent une réponse du LLM Groq rendue avec des citations [fichier, p. N]. Backend FastAPI avec une application web de chat (dépôt de PDF, historique de conversation), fournisseurs hors-ligne de repli pour tout tester, un jeu d'évaluation de 8 questions, une suite de 40 tests pytest, CI et Docker.",
-        tags: ["Python", "FastAPI", "RAG", "LLM (Groq)", "Pinecone", "Embeddings", "PyMuPDF", "pytest", "Docker"],
-        githubUrl: "https://github.com/aminebouaouda02/modular-rag-assistant",
-        image: "/projects/modular-rag-assistant.svg",
+          "Un analyste Text-to-SQL agentique. À partir d'une question en langage naturel, l'agent lit le schéma de la base, génère le SQL, le passe dans un garde-fou de sécurité (instruction unique, SELECT uniquement, liste blanche de tables), l'exécute sur PostgreSQL ouvert en lecture seule et — si la base renvoie une erreur — la réinjecte et réessaie, jusqu'à 3 tentatives. Les résultats reviennent en tableau accompagné d'un graphique Plotly choisi selon la forme du résultat (courbe, barres ou camembert). Mesuré honnêtement : 96 % d'exactitude d'exécution sur un jeu d'évaluation de 25 questions, 46 tests automatisés, déployé en ligne comme application Streamlit adossée à une API FastAPI.",
+        tags: ["Python", "Groq (Qwen)", "FastAPI", "Streamlit", "PostgreSQL", "Plotly"],
+        demoUrl: "http://130.110.246.177:8000",
+        githubUrl: "https://github.com/aminebouaouda02/text2sql-data-agent",
+        image: "/projects/text2sql-agent.png",
         highlights: [
-          "Réponses ancrées dans les seuls passages retrouvés, avec citations [fichier, p. N]",
-          "Découpage avec métadonnées source/page et chevauchement ; extraction PDF par page",
-          "Harnais d'évaluation : hit@3, exactitude, taux de citations, abstention",
-          "40 tests pytest, CI GitHub Actions, image Docker",
+          "Boucle agentique : génération consciente du schéma, validation, exécution, auto-correction (3 tentatives max)",
+          "Sécurité par conception : garde-fou SELECT uniquement, rôle base de données en lecture seule, timeout d'exécution",
+          "96 % d'exactitude d'exécution mesurée sur un jeu d'évaluation de 25 questions",
+          "46 tests automatisés ; déployé en ligne sur PostgreSQL",
         ],
         challenge:
-          "Garder le modèle honnête : il ne voit jamais que les passages retrouvés, et le jeu d'évaluation a montré exactement où la recherche passe à côté — mesurer cela ouvertement comptait plus qu'une démo toujours flatteuse.",
+          "Faire toucher une base de données par un LLM en toute sécurité : le modèle propose, mais un garde-fou déterministe et un rôle en lecture seule décident — et le seul échec restant de l'évaluation est un artefact d'égalité dans le tri, documenté plutôt que caché.",
+      },
+      {
+        id: "pfe-radar",
+        title: "PFE Radar — Observatoire des offres de stage (Microsoft Azure)",
+        category: "data",
+        featured: true,
+        summary: "Un observatoire en ligne des offres de stage au Maroc : collecte quotidienne automatisée depuis des sources publiques, extraction des compétences par mots-clés et tableau de bord interrogeable — 1 325 offres, déployé sur Microsoft Azure.",
+        description:
+          "PFE Radar collecte lui-même les offres de stage publiques au Maroc — sans aucune saisie manuelle — extrait les compétences demandées par chaque offre grâce à un moteur de mots-clés (59 compétences canoniques) et les sert via une API FastAPI et un tableau de bord. Il tourne sur Microsoft Azure : une machine virtuelle héberge l'application et PostgreSQL, Azure AI Search alimente la recherche par pertinence avec repli SQL silencieux, une Azure Function déclenche la chaîne de maintenance quotidienne, les sauvegardes arrivent dans Blob Storage, les secrets vivent dans Key Vault derrière une identité managée, et Azure Monitor surveille la disponibilité. 1 325 offres en production, 100 tests automatisés.",
+        tags: ["Python", "FastAPI", "PostgreSQL", "Microsoft Azure"],
+        demoUrl: "http://68.210.144.14:8000",
+        githubUrl: "https://github.com/aminebouaouda02/azure_pfe_RADAR",
+        image: "/projects/pfe-radar.png",
+        highlights: [
+          "1 325 offres réelles collectées automatiquement depuis des sources publiques",
+          "Chaîne quotidienne sur Azure : collecte, synchronisation de la recherche, sauvegarde blob, plus alertes de supervision",
+          "Azure AI Search avec repli SQL silencieux ; secrets résolus depuis Key Vault via identité managée",
+          "100 tests automatisés, verts en local et sur la VM",
+        ],
+        challenge:
+          "Des sources qui résistent : un grand site bloque toutes les IP de datacenter, donc le design ne garde que des sources entièrement automatisées que la VM peut atteindre elle-même — le stock figé reste, la collecte continue là où elle est fiable.",
+      },
+      {
+        id: "legal-rag-assistant",
+        title: "Assistant RAG Juridique — Code du travail marocain",
+        category: "data",
+        featured: true,
+        summary: "Assistant RAG sur le Code du travail marocain (loi 65-99) : 578 articles indexés, réponses ancrées dans le texte avec citation obligatoire des articles, déployé en ligne.",
+        description:
+          "Un assistant de questions-réponses sur l'intégralité du Code du travail marocain. La loi est découpée par article — chaque segment conserve son numéro d'article et sa page — et indexée dans ChromaDB. La recherche a été améliorée avec des embeddings multilingual-e5 et un reranker, et le LLM Groq répond uniquement à partir des articles retrouvés, en les citant ; une question test sur la période d'essai classe l'Article 14 en premier et le cite. Déployé en ligne comme application Streamlit, avec une note d'évaluation honnête : mesurée sur un jeu de questions de référence, la qualité de recherche est rapportée telle quelle, sans embellissement.",
+        tags: ["Python", "RAG", "ChromaDB", "Groq", "Streamlit"],
+        demoUrl: "http://130.110.246.177:8501",
+        githubUrl: "https://github.com/aminebouaouda02/Assistant-Juridique-RAG-Code-du-Travail-Marocain-Loi-65-99-",
+        image: "/projects/legal-rag.png",
+        highlights: [
+          "578 articles de la loi 65-99 indexés, découpés par article avec métadonnées source",
+          "Recherche améliorée : embeddings multilingual-e5 + reranker (Article 14 classé n° 1 sur la question de la période d'essai)",
+          "Réponses ancrées dans les articles retrouvés, citations obligatoires et refus strict quand le texte ne répond pas",
+          "Déployé en ligne (Streamlit) avec repli sur l'ancienne recherche si la nouvelle échoue",
+        ],
+        challenge:
+          "Le texte juridique punit la recherche approximative : le découpage devait suivre la structure propre de la loi — un segment par article — pour qu'une citation pointe toujours sur l'article exact qui répond à la question.",
+      },
+      {
+        id: "vlm-balance-sheet-extraction",
+        title: "Extraction de Bilans Comptables par VLM",
+        category: "data",
+        featured: true,
+        summary: "Extraction d'un bilan comptable marocain (format CGNC) en JSON structuré par des modèles vision-langage : deux modèles comparés, 80 postes extraits, totaux réconciliés à 0,00 DH d'écart.",
+        description:
+          "Un projet de vision par ordinateur qui lit un bilan marocain scanné (SAFACAR NORD, présentation CGNC) et le transforme en JSON structuré. Deux modèles vision-langage ont été comparés face à face sur le même document — un modèle de vision Nemotron et Qwen 2.5-VL 7B — et leurs sorties validées ligne par ligne : 80 postes extraits avec 100 % de précision sur l'échantillon évalué, et les totaux extraits se réconcilient exactement avec les totaux imprimés (0,00 DH d'écart). Réalisé pendant le Bootcamp VLM d'OpenCV University (Certificat d'Excellence, 100 %).",
+        tags: ["Python", "VLM", "Nemotron", "Qwen-VL", "OpenCV", "JSON"],
+        githubUrl: "https://github.com/aminebouaouda02/Extraction_Bilans_using_VLM",
+        image: "/projects/vlm-extraction.svg",
+        highlights: [
+          "80 postes extraits d'un vrai bilan CGNC vers un JSON structuré",
+          "100 % de précision sur l'échantillon évalué ; totaux réconciliés à 0,00 DH",
+          "Deux VLM comparés sur le même document (Nemotron contre Qwen 2.5-VL 7B)",
+          "Projet du Bootcamp VLM d'OpenCV University — Certificat d'Excellence (100 %)",
+        ],
+        challenge:
+          "Un bilan est une grille, pas un paragraphe : le modèle doit garder chaque chiffre attaché à la bonne ligne et à la bonne colonne, car une seule cellule décalée casse silencieusement les totaux — c'est le contrôle de réconciliation qui rend l'extraction digne de confiance.",
+      },
+      {
+        id: "groq-chatbot",
+        title: "Groq Chatbot — Chatbot IA avec Streaming",
+        category: "data",
+        featured: true,
+        summary: "Un chatbot IA propulsé par Groq, avec backend FastAPI et interface web en streaming : double fournisseur, sélecteur de modèles, mode réflexion et pièces jointes PDF/texte — déployé en ligne.",
+        description:
+          "Une application de chat complète construite sur l'inférence rapide de Groq : réponses en streaming token par token, sélecteur de modèles (Qwen, GPT-OSS et plus), un design double fournisseur — Groq par défaut, un relais gratuit en second fournisseur avec repli automatique en un essai quand il atteint ses limites — un mode réflexion avec panneau de raisonnement repliable, et des pièces jointes (PDF/texte jusqu'à 8 Mo, texte extrait côté serveur) pour que tous les modèles répondent aux questions sur un document. Backend FastAPI, sans état, déployé en ligne.",
+        tags: ["Python", "FastAPI", "Groq", "LLM", "Streaming"],
+        demoUrl: "http://130.110.246.177:8502",
+        githubUrl: "https://github.com/aminebouaouda02/groq-chatbot",
+        image: "/projects/groq-chatbot.png",
+        highlights: [
+          "Réponses en streaming avec sélecteur multi-modèles (catalogue gratuit Groq)",
+          "Double fournisseur avec repli automatique quand le relais atteint ses limites",
+          "Mode réflexion avec panneau de raisonnement repliable",
+          "Pièces jointes PDF/texte (8 Mo) lues par tous les modèles ; déployé en ligne",
+        ],
+        challenge:
+          "Les offres gratuites ont des bords tranchants — budgets de tokens quotidiens, modèles soumis à consentement, images silencieusement ignorées : le design contourne les limites de chaque fournisseur au lieu de prétendre qu'elles n'existent pas.",
       },
       {
         id: "sellsight-big-data-platform",
@@ -853,24 +1021,24 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "La morphologie de l'arabe et le mélange des dialectes : un modèle entraîné sur l'arabe standard lit bien les textes formels, mais les avis de livres glissent vers le dialecte — exactement la raison d'être de la comparaison avec MARBERTv2.",
       },
       {
-        id: "iot-anomaly-detection",
-        title: "Détection d'Anomalies IoT",
+        id: "modular-rag-assistant",
+        title: "Assistant RAG Modulaire",
         category: "data",
         featured: true,
-        summary: "Détection d'anomalies par machine learning sur télémétrie de capteurs : 10 080 mesures, baseline statistique contre Isolation Forest, API FastAPI et tableau de bord.",
+        summary: "Assistant de Retrieval-Augmented Generation sur documents PDF : réponses ancrées avec citations par page, harnais d'évaluation et tests automatisés.",
         description:
-          "Projet data science complet sur télémétrie industrielle synthétique (température, humidité, vibration) avec 404 anomalies étiquetées. Après nettoyage et ingénierie de variables, une baseline statistique (z-score glissant, F1 0,154) est comparée à un modèle Isolation Forest (F1 0,277) sur un découpage chronologique. Les résultats sont exposés via une API FastAPI, un tableau de bord Streamlit et un scoring MQTT en direct, avec tests et CI.",
-        tags: ["Python", "scikit-learn", "Isolation Forest", "FastAPI", "Streamlit", "MQTT", "pandas"],
-        githubUrl: "https://github.com/aminebouaouda02/iot-anomaly-detection",
-        image: "/projects/iot-anomaly-detection.png",
+          "Un système RAG modulaire qui répond aux questions sur des documents PDF en citant ses sources. PyMuPDF extrait le texte page par page, un découpeur conserve les métadonnées source et page, les embeddings Google sont indexés dans Pinecone, et les passages les plus proches ancrent une réponse du LLM Groq rendue avec des citations [fichier, p. N]. Backend FastAPI avec une application web de chat (dépôt de PDF, historique de conversation), fournisseurs hors-ligne de repli pour tout tester, un jeu d'évaluation de 8 questions, une suite de tests pytest, CI et Docker.",
+        tags: ["Python", "FastAPI", "RAG", "LLM (Groq)", "Pinecone", "Embeddings", "PyMuPDF", "pytest", "Docker"],
+        githubUrl: "https://github.com/aminebouaouda02/modular-rag-assistant",
+        image: "/projects/modular-rag-assistant.svg",
         highlights: [
-          "10 080 mesures de télémétrie et 404 anomalies étiquetées (pics, chutes, dérives, capteurs bloqués)",
-          "Baseline z-score glissant (F1 0,154) contre Isolation Forest (F1 0,277), découpage chronologique",
-          "API de scoring FastAPI, tableau de bord Streamlit et flux MQTT en direct",
-          "Tests pytest et CI GitHub Actions",
+          "Réponses ancrées dans les seuls passages retrouvés, avec citations [fichier, p. N]",
+          "Découpage avec métadonnées source/page et chevauchement ; extraction PDF par page",
+          "Harnais d'évaluation : hit@3, exactitude, taux de citations, abstention",
+          "Suite de tests pytest, CI GitHub Actions, image Docker",
         ],
         challenge:
-          "Détecter les dérives lentes et les capteurs bloqués — les anomalies qu'un simple seuil ne voit pas — sans noyer l'opérateur sous les faux positifs sur les pics évidents.",
+          "Garder le modèle honnête : il ne voit jamais que les passages retrouvés, et le jeu d'évaluation a montré exactement où la recherche passe à côté — mesurer cela ouvertement comptait plus qu'une démo toujours flatteuse.",
       },
       {
         id: "fleetsense",
@@ -953,7 +1121,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         ],
         challenge:
           "Modéliser les règles de congés — soldes, étapes de validation, rôles — pour qu'une demande ne puisse jamais sauter une étape ni dépasser un solde, de façon cohérente entre l'application mobile et l'API.",
-      },
+      }
     ],
 
     timeline: [
@@ -1082,11 +1250,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         followMe: "Me suivre :",
         codeFocus: "IA & ML, Big Data & IoT",
         codeMission: "Intelligence distribuée et passage à l'échelle",
-        headlinePrefix: "Ingénierie Big Data, IA &",
-        headlineAccent: "Systèmes IoT Intelligents",
+        headlinePrefix: "Ingénierie Big Data &",
+        headlineAccent: "Systèmes d'IA Appliquée",
         badgeDistributed: "Systèmes Distribués",
         badgeML: "Machine Learning & IA",
-        badgeIoT: "Automatisation IoT",
         badgeFullstack: "Architecture Full-Stack",
         runCliBtn: "Lancer CLI >_",
         liveClockCity: "Casablanca, Maroc 🇲🇦",
@@ -1100,7 +1267,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Sélection de systèmes en production, simulations interactives temps réel et architectures distribuées.",
         filterAll: "Tous les Projets",
         filterData: "Big Data & IA",
-        filterIot: "IoT & Embarqué",
         filterSystems: "Systèmes & Simulation",
         filterFullstack: "Full-Stack Web",
         featuredBadge: "À la Une",
@@ -1116,7 +1282,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Compétences &",
         titleAccent: "Technologies",
         subtitle:
-          "Aperçu détaillé de mes outils à travers les écosystèmes Big Data, l'IA / Machine Learning et les systèmes IoT.",
+          "Aperçu détaillé de mes outils à travers les écosystèmes Big Data et l'IA / Machine Learning.",
         coreCount: "compétences clés",
       },
       certifications: {
@@ -1124,7 +1290,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Certifications &",
         titleAccent: "Spécialisations",
         subtitle:
-          "Titres académiques et compétences validées en systèmes Big Data distribués, pipelines de Machine Learning et IoT.",
+          "Titres académiques et compétences validées en systèmes Big Data distribués et pipelines de Machine Learning.",
       },
       timeline: {
         tag: "Parcours Professionnel",

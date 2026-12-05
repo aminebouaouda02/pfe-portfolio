@@ -15,7 +15,6 @@ export default function Projects() {
   const categories = [
     { id: "all", label: data.ui.projects.filterAll },
     { id: "data", label: data.ui.projects.filterData },
-    { id: "iot", label: data.ui.projects.filterIot },
     { id: "systems", label: data.ui.projects.filterSystems },
     { id: "fullstack", label: data.ui.projects.filterFullstack },
   ];
