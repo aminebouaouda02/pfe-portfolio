@@ -56,6 +56,7 @@ export default function Footer() {
             <a href="#certifications" style={{ transition: "color 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")} onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}>{data.ui.nav.certifications}</a>
             <a href="#timeline" style={{ transition: "color 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")} onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}>{data.ui.nav.timeline}</a>
             <a href="#contact" style={{ transition: "color 0.2s" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")} onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}>{data.ui.nav.contact}</a>
+            <a href="http://nl-ams03.altare.global:27561/" target="_blank" rel="noopener noreferrer" style={{ transition: "color 0.2s", display: "inline-flex", alignItems: "center", gap: "0.4rem" }} onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")} onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}><span className="pulse-dot" />{data.ui.footer.serviceStatus}</a>
           </div>
 
           {/* Back to top button */}

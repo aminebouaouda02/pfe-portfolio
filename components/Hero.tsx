@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
-import { ArrowDown, Mail, Terminal, CheckCircle2, FileDown, Clock, MapPin, Sparkles, Coffee, Globe } from "lucide-react";
+import { ArrowDown, Mail, Terminal, CheckCircle2, FileDown, Clock, MapPin, Briefcase, Globe } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/Icons";
 
 interface HeroProps {
@@ -54,36 +54,32 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
         <div className="hero-grid">
           {/* Left Column: Story, Headline & CTAs */}
           <div>
-            {/* Status & Warm Greeting Pill */}
+            {/* Status pill */}
             <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.75rem", marginBottom: "1.5rem" }}>
               <span className="badge-pill status">
                 <span className="pulse-dot" />
                 {personal.statusBadge}
               </span>
 
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: "0.4rem",
-                  fontSize: "0.82rem",
-                  fontFamily: "var(--font-mono)",
-                  color: "var(--accent-amber)",
-                  background: "rgba(245, 158, 11, 0.1)",
-                  border: "1px solid rgba(245, 158, 11, 0.25)",
-                  padding: "0.3rem 0.75rem",
-                  borderRadius: "var(--radius-full)",
-                  fontWeight: 600,
-                }}
-              >
-                <Sparkles size={13} /> {personal.taglineGreeting} Amine
-              </span>
             </div>
+
+            {/* Name */}
+            <p
+              style={{
+                fontSize: "clamp(2.2rem, 4.5vw, 3.2rem)",
+                fontWeight: 800,
+                letterSpacing: "-0.03em",
+                lineHeight: 1.1,
+                marginBottom: "0.4rem",
+              }}
+            >
+              {personal.name}
+            </p>
 
             {/* Main Headline */}
             <h1
               style={{
-                fontSize: "clamp(2.5rem, 5vw, 3.8rem)",
+                fontSize: "clamp(1.7rem, 3.4vw, 2.5rem)",
                 fontWeight: 800,
                 letterSpacing: "-0.03em",
                 marginBottom: "1.25rem",
@@ -138,12 +134,28 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
                 <FileDown size={17} /> {ui.hero.downloadCv}
               </a>
 
-              <a href="#now" id="hero-now-btn" className="btn-secondary">
-                <Coffee size={16} color="var(--accent-amber)" /> {ui.hero.viewNowBtn}
-              </a>
-
               <a href="#contact" id="hero-contact-btn" className="btn-secondary">
                 <Mail size={17} /> {ui.hero.getInTouch}
+              </a>
+
+              <a
+                href={personal.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                id="hero-github-btn"
+                className="btn-secondary"
+              >
+                <GithubIcon size={17} /> GitHub
+              </a>
+
+              <a
+                href={personal.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                id="hero-linkedin-btn"
+                className="btn-secondary"
+              >
+                <LinkedinIcon size={17} /> LinkedIn
               </a>
             </div>
 
@@ -295,7 +307,7 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
                   gap: "0.6rem",
                 }}
               >
-                <Coffee size={16} color="var(--accent-amber)" style={{ flexShrink: 0 }} />
+                <Briefcase size={16} color="var(--accent-amber)" style={{ flexShrink: 0 }} />
                 <span>{personal.statusActivity}</span>
               </div>
 

@@ -18,7 +18,7 @@ export interface Project {
 export interface SkillCategory {
   title: string;
   iconName: string;
-  skills: { name: string; level: number; icon?: string }[];
+  skills: { name: string; icon?: string }[];
 }
 
 export interface TimelineItem {
@@ -40,27 +40,6 @@ export interface Certification {
   skills: string[];
 }
 
-export interface NowItem {
-  name: string;
-  tag: string;
-}
-
-export interface NowData {
-  badge: string;
-  title: string;
-  titleAccent: string;
-  subtitle: string;
-  focusTitle: string;
-  focusDesc: string;
-  exploringTitle: string;
-  exploringItems: NowItem[];
-  readingTitle: string;
-  readingBook: string;
-  beyondTitle: string;
-  beyondItems: string[];
-  coffeeTeaNote: string;
-}
-
 export interface PortfolioData {
   personal: {
     name: string;
@@ -73,13 +52,11 @@ export interface PortfolioData {
     linkedin: string;
     bio: string;
     resumeUrl: string;
-    taglineGreeting: string;
     avatar: string;
     statusActivity: string;
     languages: string;
     motto: string;
   };
-  now: NowData;
   stats: { label: string; value: string; sub?: string }[];
   skillCategories: SkillCategory[];
   projects: Project[];
@@ -88,7 +65,6 @@ export interface PortfolioData {
   ui: {
     nav: {
       about: string;
-      now: string;
       projects: string;
       skills: string;
       certifications: string;
@@ -97,7 +73,6 @@ export interface PortfolioData {
       connect: string;
     };
     hero: {
-      greeting: string;
       exploreProjects: string;
       downloadCv: string;
       getInTouch: string;
@@ -111,7 +86,6 @@ export interface PortfolioData {
       badgeFullstack: string;
       runCliBtn: string;
       liveClockCity: string;
-      viewNowBtn: string;
     };
     projects: {
       tag: string;
@@ -129,6 +103,8 @@ export interface PortfolioData {
       keyHighlights: string;
       techArchitecture: string;
       challengeTitle: string;
+      moreTitle: string;
+      moreSubtitle: string;
     };
     skills: {
       tag: string;
@@ -194,6 +170,7 @@ export interface PortfolioData {
       rights: string;
       tagline: string;
       backToTop: string;
+      serviceStatus: string;
     };
   };
 }
@@ -203,45 +180,20 @@ export const portfolioData: Record<Locale, PortfolioData> = {
     personal: {
       name: "Amine Bouaouda",
       handle: "@aminebouaouda02",
-      role: "Aspiring AI Engineer | Master's in Big Data & IoT @ ENSAM Casablanca",
+      role: "Data Science, Data Engineering & AI | Final-year Master's in Big Data & IoT @ ENSAM Casablanca",
       statusBadge: "Master's @ ENSAM Casablanca • Open to a 6-month PFE internship in Data & AI — Feb 2027",
       location: "Casablanca, Morocco",
       email: "aminebouaouda4@gmail.com",
       github: "https://github.com/aminebouaouda02",
       linkedin: "https://www.linkedin.com/in/amine-bouaouda",
-      bio: "Master's student in Big Data & Internet of Things (BDIoT) at ENSAM Casablanca, focused on Data Engineering and applied AI. I build end-to-end systems: real-time Big Data pipelines (Kafka, Spark, Hadoop), machine-learning models (Transformers, anomaly detection), and deployed LLM systems — an autonomous Text-to-SQL agent, an internship observatory running on Microsoft Azure, and a legal RAG assistant over the Moroccan Labor Code — always tested, documented, and shipped in small verified steps.",
+      bio: "Master's student in Big Data & Internet of Things (BDIoT) at ENSAM Casablanca, focused on Data Engineering and applied AI. I build end-to-end systems: real-time Big Data pipelines (Kafka, Spark, Hadoop), machine-learning models (Transformers, NLP), and deployed LLM systems — an autonomous Text-to-SQL agent, an internship observatory running on Microsoft Azure, and a legal RAG assistant over the Moroccan Labor Code — always tested, documented, and shipped in small verified steps.",
       resumeUrl: "/cv-amine-bouaouda.pdf",
-      taglineGreeting: "Salam! I'm",
       avatar: "/avatar.jpg",
       statusActivity: "Final-year Master's student in Big Data & IoT — open to PFE internships from February 2027",
-      languages: "Arabic (native) · French (fluent) · English (B1 — EF SET, reading C2)",
+      languages: "Arabic (native) · French (fluent) · English (B2 — EnglishScore)",
       motto: "Simplicity in design, resilience at distributed scale.",
     },
 
-    now: {
-      badge: "Life & Momentum",
-      title: "What I'm Doing",
-      titleAccent: "Right Now",
-      subtitle: "A living snapshot of what I'm learning, building, and exploring beyond deadlines.",
-      focusTitle: "PFE Internship Search & Applied AI",
-      focusDesc: "Final year of the Big Data & IoT Master's at ENSAM Casablanca. I am looking for a 6-month end-of-studies (PFE) internship in Data & AI starting February 2027, while shipping deployed, portfolio-grade systems: an agentic Text-to-SQL analyst, a live internship observatory on Microsoft Azure, and a legal RAG assistant.",
-      exploringTitle: "Curiosity Radar",
-      exploringItems: [
-        { name: "Vision Language Models", tag: "OpenCV University — certified Nov 2026" },
-        { name: "LLM Agents & Text-to-SQL", tag: "Applied AI" },
-        { name: "Spark Structured Streaming", tag: "FleetSense" },
-        { name: "RAG Evaluation", tag: "Retrieval Quality" },
-      ],
-      readingTitle: "On My Desk",
-      readingBook: "Vision Language Models Bootcamp — OpenCV University (completed November 2026, grade 100%)",
-      beyondTitle: "Beyond The Screen",
-      beyondItems: [
-        "Building open-source projects on GitHub, one slice at a time",
-        "Family time between Casablanca and Beni Mellal",
-        "Following AI research and product news",
-      ],
-      coffeeTeaNote: "Usually coding, tuning Kafka streams, or reviewing model results",
-    },
 
     stats: [
       { value: "ENSAM", label: "Master BDIoT", sub: "Top engineering school in Morocco" },
@@ -255,46 +207,46 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Big Data & Data Engineering",
         iconName: "Database",
         skills: [
-          { name: "Hadoop (HDFS, YARN)", level: 90 },
-          { name: "Apache Spark & Kafka", level: 85 },
-          { name: "NoSQL & PostgreSQL / MySQL", level: 88 },
-          { name: "Data Ingestion & Pipelines", level: 86 },
-          { name: "Distributed Storage & Analytics", level: 88 },
-          { name: "Power BI", level: 80 },
+          { name: "Hadoop (HDFS, YARN)" },
+          { name: "Apache Spark & Kafka" },
+          { name: "NoSQL & PostgreSQL / MySQL" },
+          { name: "Data Ingestion & Pipelines" },
+          { name: "Distributed Storage & Analytics" },
+          { name: "Power BI" },
         ],
       },
       {
         title: "AI & Machine Learning",
         iconName: "Terminal",
         skills: [
-          { name: "Python (Data Analysis & ML)", level: 92 },
-          { name: "RAG & LLM Applications (Groq, Pinecone)", level: 85 },
-          { name: "Agentic AI & LLM Agents (Text-to-SQL, RAG)", level: 85 },
-          { name: "Transformers & NLP (Hugging Face)", level: 82 },
-          { name: "scikit-learn & Model Evaluation", level: 84 },
-          { name: "Model Integration & APIs", level: 85 },
+          { name: "Python (Data Analysis & ML)" },
+          { name: "RAG & LLM Applications (Groq, Pinecone)" },
+          { name: "Agentic AI & LLM Agents (Text-to-SQL, RAG)" },
+          { name: "Transformers & NLP (Hugging Face)" },
+          { name: "scikit-learn & Model Evaluation" },
+          { name: "Model Integration & APIs" },
         ],
       },
       {
         title: "Core Languages & Frameworks",
         iconName: "Layout",
         skills: [
-          { name: "Java & Spring Boot", level: 88 },
-          { name: "Flutter & Dart", level: 90 },
-          { name: "PHP & Laravel", level: 88 },
-          { name: "C & C++", level: 85 },
-          { name: "JavaScript & HTML/CSS", level: 86 },
+          { name: "Java & Spring Boot" },
+          { name: "Flutter & Dart" },
+          { name: "PHP & Laravel" },
+          { name: "C & C++" },
+          { name: "JavaScript & HTML/CSS" },
         ],
       },
       {
         title: "Infrastructure & Cloud",
         iconName: "Server",
         skills: [
-          { name: "Docker Containerization", level: 90 },
-          { name: "Linux & Shell Scripting", level: 92 },
-          { name: "Git & GitHub CI/CD", level: 92 },
-          { name: "Microsoft Azure — Real Deployment (VM, AI Search, Functions, Key Vault, Monitor)", level: 80 },
-          { name: "AWS Cloud Fundamentals", level: 78 },
+          { name: "Docker Containerization" },
+          { name: "Linux & Shell Scripting" },
+          { name: "Git & GitHub CI/CD" },
+          { name: "Microsoft Azure — Real Deployment (VM, AI Search, Functions, Key Vault, Monitor)" },
+          { name: "AWS Cloud Fundamentals" },
         ],
       },
     ],
@@ -384,10 +336,30 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "A balance sheet is a grid, not a paragraph: the model has to keep every figure attached to the right line and column, because a single shifted cell silently breaks the totals — the reconciliation check is what makes the extraction trustworthy.",
       },
       {
+        id: "talentscope-maroc",
+        title: "TalentScope Maroc — Power BI Dashboard",
+        category: "data",
+        featured: true,
+        summary: "Power BI dashboard over 1,364 real Moroccan PFE internship offers: star schema, DAX measures, and market KPIs — 634 companies, 34 cities, Casablanca at 53.08% of offers.",
+        description:
+          "A business-intelligence view of the Moroccan PFE internship market, built on 1,364 real offers collected by PFE Radar and prepared in Python (pandas). The Power BI model follows a star schema (fact offers, dimension tables for company, city, sector and skills) with DAX measures for the headline KPIs: offer volume, 634 recruiting companies, 34 cities after cleaning, and Casablanca's 53.08% share. Published in Power BI Service with an overview page of KPI cards and trends — the same approach as HR dashboards (headcount, recruitment, turnover).",
+        tags: ["Power BI", "DAX", "Star Schema", "Python", "pandas"],
+        githubUrl: "https://github.com/aminebouaouda02/talentscope-maroc",
+        image: "https://raw.githubusercontent.com/aminebouaouda02/talentscope-maroc/main/screenshots/vue_ensemble.png",
+        highlights: [
+          "1,364 real PFE offers modelled in a star schema (Power BI)",
+          "DAX measures for KPIs: 634 companies, 34 cities, Casablanca 53.08%",
+          "Data prepared and cleaned in Python (pandas) before modelling",
+          "Published in Power BI Service with KPI cards and trend views",
+        ],
+        challenge:
+          "Messy real-world labels: city names arrived in 47 variants for 34 real cities, so cleaning and conforming dimensions had to come before any KPI could be trusted.",
+      },
+      {
         id: "groq-chatbot",
         title: "Groq Chatbot — AI Chatbot with Streaming",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "A Groq-powered AI chatbot with a FastAPI backend and a streaming web UI: dual provider, model picker, thinking mode and PDF/text attachments — deployed live.",
         description:
           "A full chat application built on Groq's fast inference: token-by-token streaming answers, a model picker (Qwen, GPT-OSS and more), a dual-provider design — Groq by default, a free relay as a second provider with automatic one-shot fallback when it limits — a thinking mode with a collapsible reasoning panel, and file attachments (PDF/text up to 8 MB, text extracted server-side) so any model can answer questions about a document. FastAPI backend, stateless, deployed live.",
@@ -408,7 +380,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         id: "sellsight-big-data-platform",
         title: "SellSight — Big Data Selling Platform (Team Project)",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "Team-built selling platform with a full Big Data pipeline: Kafka events, Spark analytics, dashboards and recommendations.",
         description:
           "SellSight is a team project that pairs a classic e-commerce platform with a real Big Data architecture. Sales events stream through Apache Kafka into PostgreSQL, are ingested to HDFS with Sqoop, modelled in Hive, and processed with Apache Spark batch jobs that feed dashboards and product recommendations. The application itself runs on a Spring Boot backend and a Next.js frontend.",
@@ -428,7 +400,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         id: "labr-arabic-reviews",
         title: "LABR — Arabic Book Review Classification",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "Fine-tuned Arabic Transformers (AraBERT vs MARBERTv2) predicting 1–5 star ratings for 63,257 Arabic book reviews, scored with ordinal-aware metrics.",
         description:
           "Two-person university project (ENSAM Casablanca) on the LABR dataset: 63,257 Arabic book reviews to classify into their 1–5 star rating — an ordinal problem, where confusing 4 stars with 5 is a smaller error than confusing 1 with 5. Two pre-trained Arabic Transformers are fine-tuned and compared head-to-head: AraBERT, trained on Modern Standard Arabic, and MARBERTv2, trained on dialectal Arabic and social media. Evaluation uses Macro-F1 and Mean Absolute Error to respect the ordering of the classes.",
@@ -445,49 +417,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Arabic's morphology and dialect mix: a model trained on Modern Standard Arabic reads formal text well, but book reviews slip into dialect — exactly why the dialect-trained MARBERTv2 belongs in the comparison.",
       },
       {
-        id: "modular-rag-assistant",
-        title: "Modular RAG Assistant",
-        category: "data",
-        featured: true,
-        summary: "Retrieval-Augmented Generation assistant over PDF documents: grounded answers with page-level citations, an evaluation harness, and automated tests.",
-        description:
-          "A modular RAG system that answers questions over PDF documents and cites its sources. PyMuPDF extracts text page by page, a chunker keeps source and page metadata, Google embeddings are indexed in Pinecone, and the top-matching chunks ground a Groq LLM answer returned with [file, p. N] citations. FastAPI backend with a chat web app (PDF upload, conversation history), offline fallback providers so the whole pipeline is testable, an 8-question evaluation set, a pytest suite, CI and Docker.",
-        tags: ["Python", "FastAPI", "RAG", "LLM (Groq)", "Pinecone", "Embeddings", "PyMuPDF", "pytest", "Docker"],
-        githubUrl: "https://github.com/aminebouaouda02/modular-rag-assistant",
-        image: "/projects/modular-rag-assistant.svg",
-        highlights: [
-          "Answers grounded in retrieved chunks only, with [file, p. N] citations",
-          "Chunking with source/page metadata and overlap; per-page PDF extraction",
-          "Evaluation harness: hit@3, answer accuracy, citation rate, abstention",
-          "Pytest suite, GitHub Actions CI, Docker image",
-        ],
-        challenge:
-          "Keeping the model honest: it only ever sees the retrieved chunks, and the evaluation set showed exactly where retrieval misses — measuring that openly mattered more than a demo that always looks right.",
-      },
-      {
-        id: "fleetsense",
-        title: "FleetSense — Connected Vehicle Rental Platform",
-        category: "data",
-        featured: false,
-        summary: "Big Data platform for connected vehicle rental, built by a team of three — I own the ingestion and storage layer. In progress.",
-        description:
-          "A three-person Big Data platform for a connected vehicle rental service: vehicles stream position, speed, fuel level and mileage. My responsibility is the ingestion and storage layer — Kafka for the live telemetry streams, Flume and Sqoop for collection and reference data, HDFS for raw storage, Hive for historical analytics, and HBase for fast per-vehicle lookups such as the last known position. My teammates build the Spark Streaming processing with an ML price-recommendation model, and the Spring Boot API with the React screens. The whole stack runs in Docker.",
-        tags: ["Kafka", "Flume", "Sqoop", "HDFS", "Hive", "HBase", "Spark", "Docker"],
-        image: "/projects/fleetsense.svg",
-        highlights: [
-          "Ingestion & storage layer: Kafka, Flume, Sqoop, HDFS, Hive, HBase",
-          "HBase key-based lookups for the last position of each vehicle",
-          "Hive analytics over the full telemetry history",
-          "Team of three, fully containerised with Docker",
-        ],
-        challenge:
-          "Splitting storage by access pattern: history belongs in HDFS/Hive, but 'where is this vehicle right now?' needs HBase's fast key reads — one store for both jobs would be slow at one of them.",
-      },
-      {
         id: "shop-analytics-platform",
         title: "Shop Analytics Platform",
         category: "fullstack",
-        featured: true,
+        featured: false,
         summary: "Finished e-commerce platform with JWT auth, product and order management, Spark sales analytics, and a demo flow.",
         description:
           "A small online shop built end to end: a Spring Boot REST API with JWT authentication and validated DTOs, PostgreSQL storage, a Next.js frontend with a product catalogue, order management and a statistics dashboard, and a PySpark job that computes revenue per category from the sales data. The full stack also runs under Docker Compose with an optional Hadoop HDFS profile, with backend tests, GitHub Actions CI, and a seed-data demo flow so the app can be tried with a demo login.",
@@ -503,13 +436,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Seed data and demo login, with CI running backend tests and the frontend build",
         ],
         challenge:
-          "Tailwind CSS was in the dependencies from day one but never actually configured, so the first UI rendered unstyled. I traced it to the missing tailwind.config.js and postcss.config.js, then rebuilt the whole interface.",
+          "Keeping the analytics honest: the dashboard KPIs come from live transactional data while the PySpark job aggregates sales in batch, so both paths must reconcile — revenue per category from Spark has to match the orders table it was computed from.",
       },
       {
         id: "pfe-internship-manager",
         title: "PFE Internship Manager",
         category: "fullstack",
-        featured: true,
+        featured: false,
         summary: "Finished platform to manage PFE internship offers and student applications, with Spark statistics and a demo flow.",
         description:
           "A web platform that manages final-year (PFE) internships end to end: companies publish offers, students apply online, supervisors review applications and change their status, and Apache Spark computes statistics such as the most requested skills from the application data. Spring Boot API with JWT security and a Next.js frontend. It also runs under Docker Compose with an optional Hadoop HDFS profile, with backend tests, GitHub Actions CI, and a seed-data demo flow with demo student and supervisor logins.",
@@ -556,8 +489,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         organization: "ENSAM Casablanca",
         location: "Casablanca, Morocco",
         description:
-          "Advanced graduate curriculum focusing on distributed computing architectures, Big Data ecosystems (Hadoop, Spark, Kafka), Machine Learning, Cloud architectures, and embedded IoT systems.",
-        skills: ["Big Data", "Hadoop", "Spark", "IoT", "Machine Learning", "Docker", "Cloud"],
+          "Advanced graduate curriculum focusing on distributed computing architectures, Big Data ecosystems (Hadoop, Spark, Kafka), Machine Learning, and Cloud architectures.",
+        skills: ["Big Data", "Hadoop", "Spark", "Machine Learning", "Docker", "Cloud"],
         type: "education",
       },
       {
@@ -626,20 +559,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         skills: ["Python", "pandas", "Data Manipulation"],
       },
       {
-        id: "cert-ai-career-readiness",
-        title: "AI Career Readiness",
-        issuer: "ASEAN Digital Academy",
-        date: "October 2026",
-        skills: ["AI Fundamentals", "Career Readiness"],
-      },
-      {
-        id: "cert-efset-english",
-        title: "EF SET English Certificate — B1 Intermediate",
-        issuer: "EF SET",
-        date: "October 2026",
-        skills: ["English Reading C2", "English Writing B2"],
-      },
-      {
         id: "cert-aws-academy",
         title: "AWS Academy Cloud Foundations",
         issuer: "AWS Academy",
@@ -658,7 +577,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
     ui: {
       nav: {
         about: "About",
-        now: "Now",
         projects: "Projects",
         skills: "Skills",
         certifications: "Certifications",
@@ -667,7 +585,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         connect: "Let's Connect",
       },
       hero: {
-        greeting: "Hi, I'm",
         exploreProjects: "Explore Projects",
         downloadCv: "Download CV",
         getInTouch: "Get In Touch",
@@ -681,14 +598,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         badgeFullstack: "Software Development",
         runCliBtn: "Run CLI >_",
         liveClockCity: "Casablanca, Morocco 🇲🇦",
-        viewNowBtn: "What I'm Doing Now",
       },
       projects: {
         tag: "Featured Portfolio",
         title: "Engineering",
         titleAccent: "Showcase",
         subtitle:
-          "A selection of production systems, real-time digital simulations, and distributed architecture projects.",
+          "Five flagship systems — deployed, measured, and linked live where they run — followed by the rest of the work.",
         filterAll: "All Projects",
         filterData: "Big Data & ML",
         filterSystems: "Systems & Simulation",
@@ -700,6 +616,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         keyHighlights: "Key Technical Highlights",
         techArchitecture: "Technologies & Architecture",
         challengeTitle: "Behind the Build: Key Engineering Challenge",
+        moreTitle: "More Projects",
+        moreSubtitle: "Team platforms, applied ML, and full-stack builds.",
       },
       skills: {
         tag: "Technical Competencies",
@@ -728,7 +646,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Get In",
         titleAccent: "Touch",
         subtitle:
-          "Whether you want to discuss distributed architectures, explore an AI or Big Data opportunity, or just grab a warm Moroccan mint tea in Casablanca — my inbox is always open.",
+          "Open to a 6-month PFE internship in Data & AI from February 2027 (Casablanca). For an opportunity or a technical discussion, my inbox is always open.",
         directContactTitle: "Direct Contact",
         directContactDesc:
           "Feel free to email me directly or copy my email address with one click.",
@@ -765,12 +683,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         featuredTitle: "FEATURED REPOSITORIES:",
         cmdNotFound: "Command not recognized",
         inputPlaceholder: "type 'help'...",
-        ensamSpecialization: "Specialization: Distributed Computing, Hadoop ecosystems, Spark, Kafka, MLOps, and Embedded IoT.",
+        ensamSpecialization: "Specialization: Distributed Computing, Hadoop ecosystems, Spark, Kafka, Machine Learning, and Cloud architectures.",
       },
       footer: {
         rights: "All rights reserved. Built with Next.js & TypeScript.",
         tagline: "Engineered for high performance & distributed scale",
         backToTop: "Back to Top",
+        serviceStatus: "Service status",
       },
     },
   },
@@ -779,45 +698,20 @@ export const portfolioData: Record<Locale, PortfolioData> = {
     personal: {
       name: "Amine Bouaouda",
       handle: "@aminebouaouda02",
-      role: "Élève-Ingénieur IA & Big Data | Master BDIoT @ ENSAM Casablanca",
+      role: "Data Science, Data Engineering & IA | Master Big Data & IoT (dernière année) @ ENSAM Casablanca",
       statusBadge: "Master BDIoT @ ENSAM Casablanca • Ouvert à un stage PFE de 6 mois en Data & IA — fév. 2027",
       location: "Casablanca, Maroc",
       email: "aminebouaouda4@gmail.com",
       github: "https://github.com/aminebouaouda02",
       linkedin: "https://www.linkedin.com/in/amine-bouaouda",
-      bio: "Étudiant en Master Big Data & Internet of Things (BDIoT) à l'ENSAM Casablanca, spécialisé en ingénierie des données et IA appliquée. Je construis des systèmes complets : pipelines Big Data temps réel (Kafka, Spark, Hadoop), modèles de machine learning (Transformers, détection d'anomalies) et systèmes LLM déployés — un agent Text-to-SQL autonome, un observatoire des offres de stage tournant sur Microsoft Azure et un assistant RAG juridique sur le Code du travail marocain — toujours testés, documentés et livrés par petites étapes vérifiées.",
+      bio: "Étudiant en Master Big Data & Internet of Things (BDIoT) à l'ENSAM Casablanca, spécialisé en ingénierie des données et IA appliquée. Je construis des systèmes complets : pipelines Big Data temps réel (Kafka, Spark, Hadoop), modèles de machine learning (Transformers, NLP) et systèmes LLM déployés — un agent Text-to-SQL autonome, un observatoire des offres de stage tournant sur Microsoft Azure et un assistant RAG juridique sur le Code du travail marocain — toujours testés, documentés et livrés par petites étapes vérifiées.",
       resumeUrl: "/cv-amine-bouaouda.pdf",
-      taglineGreeting: "Salut ! Moi c'est",
       avatar: "/avatar.jpg",
       statusActivity: "Étudiant en dernière année de Master Big Data & IoT — ouvert aux stages PFE dès février 2027",
-      languages: "Arabe (langue maternelle) · Français (courant) · Anglais (B1 — EF SET, lecture C2)",
+      languages: "Arabe (langue maternelle) · Français (courant) · Anglais (B2 — EnglishScore)",
       motto: "Simplicité dans la conception, résilience à l'échelle distribuée.",
     },
 
-    now: {
-      badge: "Vie & Élan",
-      title: "Ce que je fais",
-      titleAccent: "En ce moment",
-      subtitle: "Un instantané vivant de ce que j'apprends, construis et explore au-delà des délais.",
-      focusTitle: "Recherche de stage PFE & IA appliquée",
-      focusDesc: "Dernière année du Master Big Data & IoT à l'ENSAM Casablanca. Je cherche un stage de fin d'études (PFE) de 6 mois en Data & IA à partir de février 2027, tout en livrant des systèmes déployés de niveau portfolio : un agent Text-to-SQL autonome, un observatoire des offres de stage en ligne sur Microsoft Azure et un assistant RAG juridique.",
-      exploringTitle: "Radar de curiosité",
-      exploringItems: [
-        { name: "Modèles vision-langage (VLM)", tag: "OpenCV University — certifié en nov. 2026" },
-        { name: "Agents LLM & Text-to-SQL", tag: "IA appliquée" },
-        { name: "Spark Structured Streaming", tag: "FleetSense" },
-        { name: "Évaluation RAG", tag: "Qualité de recherche" },
-      ],
-      readingTitle: "Sur mon bureau",
-      readingBook: "Bootcamp Vision Language Models — OpenCV University (terminé en novembre 2026, note 100 %)",
-      beyondTitle: "Au-delà de l'écran",
-      beyondItems: [
-        "Construire des projets open source sur GitHub, tranche par tranche",
-        "Du temps en famille entre Casablanca et Béni Mellal",
-        "Suivre l'actualité de la recherche et des produits IA",
-      ],
-      coffeeTeaNote: "Souvent en train de coder, de régler des flux Kafka ou d'analyser des résultats de modèles",
-    },
 
     stats: [
       { value: "ENSAM", label: "Master BDIoT", sub: "Grande école d'ingénieurs à Casablanca" },
@@ -831,46 +725,46 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Big Data & Ingénierie des Données",
         iconName: "Database",
         skills: [
-          { name: "Hadoop (HDFS, YARN)", level: 90 },
-          { name: "Apache Spark & Kafka", level: 85 },
-          { name: "NoSQL & PostgreSQL / MySQL", level: 88 },
-          { name: "Ingestion & Pipelines de Données", level: 86 },
-          { name: "Stockage Distribué & Analytics", level: 88 },
-          { name: "Power BI", level: 80 },
+          { name: "Hadoop (HDFS, YARN)" },
+          { name: "Apache Spark & Kafka" },
+          { name: "NoSQL & PostgreSQL / MySQL" },
+          { name: "Ingestion & Pipelines de Données" },
+          { name: "Stockage Distribué & Analytics" },
+          { name: "Power BI" },
         ],
       },
       {
         title: "Intelligence Artificielle & Machine Learning",
         iconName: "Terminal",
         skills: [
-          { name: "Python (Data Science & ML)", level: 92 },
-          { name: "Applications RAG & LLM (Groq, Pinecone)", level: 85 },
-          { name: "IA Agentique & Agents LLM (Text-to-SQL, RAG)", level: 85 },
-          { name: "Transformers & NLP (Hugging Face)", level: 82 },
-          { name: "scikit-learn & Évaluation de Modèles", level: 84 },
-          { name: "Déploiement de Modèles & APIs", level: 85 },
+          { name: "Python (Data Science & ML)" },
+          { name: "Applications RAG & LLM (Groq, Pinecone)" },
+          { name: "IA Agentique & Agents LLM (Text-to-SQL, RAG)" },
+          { name: "Transformers & NLP (Hugging Face)" },
+          { name: "scikit-learn & Évaluation de Modèles" },
+          { name: "Déploiement de Modèles & APIs" },
         ],
       },
       {
         title: "Langages & Frameworks Principaux",
         iconName: "Layout",
         skills: [
-          { name: "Java & Spring Boot", level: 88 },
-          { name: "Flutter & Dart", level: 90 },
-          { name: "PHP & Laravel", level: 88 },
-          { name: "C & C++", level: 85 },
-          { name: "JavaScript & HTML/CSS", level: 86 },
+          { name: "Java & Spring Boot" },
+          { name: "Flutter & Dart" },
+          { name: "PHP & Laravel" },
+          { name: "C & C++" },
+          { name: "JavaScript & HTML/CSS" },
         ],
       },
       {
         title: "Infrastructure & Cloud",
         iconName: "Server",
         skills: [
-          { name: "Conteneurisation Docker", level: 90 },
-          { name: "Linux & Scripting Shell", level: 92 },
-          { name: "Git & CI/CD GitHub Actions", level: 92 },
-          { name: "Microsoft Azure — Déploiement Réel (VM, AI Search, Functions, Key Vault, Monitor)", level: 80 },
-          { name: "Fondamentaux Cloud AWS", level: 78 },
+          { name: "Conteneurisation Docker" },
+          { name: "Linux & Scripting Shell" },
+          { name: "Git & CI/CD GitHub Actions" },
+          { name: "Microsoft Azure — Déploiement Réel (VM, AI Search, Functions, Key Vault, Monitor)" },
+          { name: "Fondamentaux Cloud AWS" },
         ],
       },
     ],
@@ -960,10 +854,30 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Un bilan est une grille, pas un paragraphe : le modèle doit garder chaque chiffre attaché à la bonne ligne et à la bonne colonne, car une seule cellule décalée casse silencieusement les totaux — c'est le contrôle de réconciliation qui rend l'extraction digne de confiance.",
       },
       {
+        id: "talentscope-maroc",
+        title: "TalentScope Maroc — Tableau de bord Power BI",
+        category: "data",
+        featured: true,
+        summary: "Tableau de bord Power BI sur 1 364 offres réelles de stage PFE au Maroc : modèle en étoile, mesures DAX et KPI de marché — 634 entreprises, 34 villes, Casablanca à 53,08 % des offres.",
+        description:
+          "Une vision décisionnelle du marché marocain des stages PFE, construite sur 1 364 offres réelles collectées par PFE Radar et préparées en Python (pandas). Le modèle Power BI suit un schéma en étoile (table de faits des offres, dimensions entreprise, ville, secteur et compétences) avec des mesures DAX pour les KPI principaux : volume d'offres, 634 entreprises recruteuses, 34 villes après nettoyage, et la part de Casablanca à 53,08 %. Publié dans Power BI Service avec une page de vue d'ensemble (cartes KPI et tendances) — la même démarche que des tableaux de bord RH (effectifs, recrutement, turnover).",
+        tags: ["Power BI", "DAX", "Modèle en étoile", "Python", "pandas"],
+        githubUrl: "https://github.com/aminebouaouda02/talentscope-maroc",
+        image: "https://raw.githubusercontent.com/aminebouaouda02/talentscope-maroc/main/screenshots/vue_ensemble.png",
+        highlights: [
+          "1 364 offres PFE réelles modélisées en schéma en étoile (Power BI)",
+          "Mesures DAX pour les KPI : 634 entreprises, 34 villes, Casablanca 53,08 %",
+          "Données préparées et nettoyées en Python (pandas) avant modélisation",
+          "Publié dans Power BI Service avec cartes KPI et vues de tendances",
+        ],
+        challenge:
+          "Des libellés réels et désordonnés : les noms de villes arrivaient en 47 variantes pour 34 villes réelles — le nettoyage et la conformité des dimensions devaient précéder tout KPI digne de confiance.",
+      },
+      {
         id: "groq-chatbot",
         title: "Groq Chatbot — Chatbot IA avec Streaming",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "Un chatbot IA propulsé par Groq, avec backend FastAPI et interface web en streaming : double fournisseur, sélecteur de modèles, mode réflexion et pièces jointes PDF/texte — déployé en ligne.",
         description:
           "Une application de chat complète construite sur l'inférence rapide de Groq : réponses en streaming token par token, sélecteur de modèles (Qwen, GPT-OSS et plus), un design double fournisseur — Groq par défaut, un relais gratuit en second fournisseur avec repli automatique en un essai quand il atteint ses limites — un mode réflexion avec panneau de raisonnement repliable, et des pièces jointes (PDF/texte jusqu'à 8 Mo, texte extrait côté serveur) pour que tous les modèles répondent aux questions sur un document. Backend FastAPI, sans état, déployé en ligne.",
@@ -984,7 +898,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         id: "sellsight-big-data-platform",
         title: "SellSight — Plateforme de Vente Big Data (Projet d'Équipe)",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "Plateforme de vente réalisée en équipe avec un pipeline Big Data complet : événements Kafka, analytique Spark, tableaux de bord et recommandations.",
         description:
           "SellSight est un projet d'équipe qui associe une plateforme e-commerce classique à une vraie architecture Big Data. Les événements de vente transitent par Apache Kafka vers PostgreSQL, sont ingérés dans HDFS avec Sqoop, modélisés dans Hive, puis traités par des jobs batch Apache Spark qui alimentent des tableaux de bord et des recommandations de produits. L'application repose sur un backend Spring Boot et un frontend Next.js.",
@@ -1004,7 +918,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         id: "labr-arabic-reviews",
         title: "LABR — Classification d'Avis de Livres en Arabe",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "Transformers arabes affinés (AraBERT contre MARBERTv2) prédisant la note de 1 à 5 étoiles de 63 257 avis de livres en arabe, avec des métriques ordinales.",
         description:
           "Projet universitaire en binôme (ENSAM Casablanca) sur le jeu de données LABR : 63 257 avis de livres en arabe à classer selon leur note de 1 à 5 étoiles — un problème ordinal, où confondre 4 et 5 étoiles est une erreur plus petite que confondre 1 et 5. Deux Transformers arabes pré-entraînés sont affinés et comparés directement : AraBERT, entraîné sur l'arabe standard moderne, et MARBERTv2, entraîné sur l'arabe dialectal et les réseaux sociaux. L'évaluation utilise le Macro-F1 et l'erreur absolue moyenne (MAE) pour respecter l'ordre des classes.",
@@ -1021,49 +935,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "La morphologie de l'arabe et le mélange des dialectes : un modèle entraîné sur l'arabe standard lit bien les textes formels, mais les avis de livres glissent vers le dialecte — exactement la raison d'être de la comparaison avec MARBERTv2.",
       },
       {
-        id: "modular-rag-assistant",
-        title: "Assistant RAG Modulaire",
-        category: "data",
-        featured: true,
-        summary: "Assistant de Retrieval-Augmented Generation sur documents PDF : réponses ancrées avec citations par page, harnais d'évaluation et tests automatisés.",
-        description:
-          "Un système RAG modulaire qui répond aux questions sur des documents PDF en citant ses sources. PyMuPDF extrait le texte page par page, un découpeur conserve les métadonnées source et page, les embeddings Google sont indexés dans Pinecone, et les passages les plus proches ancrent une réponse du LLM Groq rendue avec des citations [fichier, p. N]. Backend FastAPI avec une application web de chat (dépôt de PDF, historique de conversation), fournisseurs hors-ligne de repli pour tout tester, un jeu d'évaluation de 8 questions, une suite de tests pytest, CI et Docker.",
-        tags: ["Python", "FastAPI", "RAG", "LLM (Groq)", "Pinecone", "Embeddings", "PyMuPDF", "pytest", "Docker"],
-        githubUrl: "https://github.com/aminebouaouda02/modular-rag-assistant",
-        image: "/projects/modular-rag-assistant.svg",
-        highlights: [
-          "Réponses ancrées dans les seuls passages retrouvés, avec citations [fichier, p. N]",
-          "Découpage avec métadonnées source/page et chevauchement ; extraction PDF par page",
-          "Harnais d'évaluation : hit@3, exactitude, taux de citations, abstention",
-          "Suite de tests pytest, CI GitHub Actions, image Docker",
-        ],
-        challenge:
-          "Garder le modèle honnête : il ne voit jamais que les passages retrouvés, et le jeu d'évaluation a montré exactement où la recherche passe à côté — mesurer cela ouvertement comptait plus qu'une démo toujours flatteuse.",
-      },
-      {
-        id: "fleetsense",
-        title: "FleetSense — Plateforme de Location de Véhicules Connectés",
-        category: "data",
-        featured: false,
-        summary: "Plateforme Big Data pour la location de véhicules connectés, réalisée en équipe de trois — je suis responsable de la couche ingestion et stockage. En cours.",
-        description:
-          "Une plateforme Big Data réalisée en équipe de trois pour un service de location de véhicules connectés : les véhicules envoient en continu position, vitesse, niveau de carburant et kilométrage. Ma responsabilité : la couche d'ingestion et de stockage — Kafka pour les flux de télémétrie en direct, Flume et Sqoop pour la collecte et les données de référence, HDFS pour le stockage brut, Hive pour l'analyse de l'historique, et HBase pour les lectures rapides par véhicule, comme la dernière position connue. Mes coéquipiers construisent le traitement Spark Streaming avec un modèle ML de recommandation de prix, ainsi que l'API Spring Boot et les écrans React. Toute la plateforme tourne sous Docker.",
-        tags: ["Kafka", "Flume", "Sqoop", "HDFS", "Hive", "HBase", "Spark", "Docker"],
-        image: "/projects/fleetsense.svg",
-        highlights: [
-          "Couche ingestion et stockage : Kafka, Flume, Sqoop, HDFS, Hive, HBase",
-          "Lectures par clé HBase pour la dernière position de chaque véhicule",
-          "Analyses Hive sur tout l'historique de télémétrie",
-          "Équipe de trois, plateforme entièrement conteneurisée avec Docker",
-        ],
-        challenge:
-          "Séparer le stockage selon le type d'accès : l'historique va dans HDFS/Hive, mais « où est ce véhicule maintenant ? » exige les lectures rapides par clé de HBase — un seul stockage pour les deux serait lent sur l'un des deux.",
-      },
-      {
         id: "shop-analytics-platform",
         title: "Shop Analytics Platform",
         category: "fullstack",
-        featured: true,
+        featured: false,
         summary: "Plateforme e-commerce terminée avec authentification JWT, gestion des produits et des commandes, analytique des ventes avec Spark et flux de démonstration.",
         description:
           "Une petite boutique en ligne construite de bout en bout : une API REST Spring Boot avec authentification JWT et DTO validés, un stockage PostgreSQL, un frontend Next.js avec catalogue produits, gestion des commandes et tableau de bord statistique, et un job PySpark qui calcule le chiffre d'affaires par catégorie à partir des ventes. L'ensemble tourne aussi sous Docker Compose avec un profil Hadoop HDFS optionnel, avec des tests backend, une CI GitHub Actions et un flux de données de démonstration avec une connexion démo.",
@@ -1079,13 +954,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Données de démonstration et connexion démo, avec une CI qui lance les tests backend et le build frontend",
         ],
         challenge:
-          "Tailwind CSS était dans les dépendances dès le premier jour mais n'a jamais été réellement configuré, donc la première interface s'affichait sans styles. J'ai remonté le problème jusqu'aux fichiers tailwind.config.js et postcss.config.js manquants, puis reconstruit toute l'interface.",
+          "Garder une analytique fiable : les indicateurs du tableau de bord viennent des données transactionnelles en direct tandis que le job PySpark agrège les ventes en batch — les deux chemins doivent se réconcilier, le chiffre d'affaires par catégorie calculé par Spark devant correspondre à la table des commandes dont il est issu.",
       },
       {
         id: "pfe-internship-manager",
         title: "PFE Internship Manager",
         category: "fullstack",
-        featured: true,
+        featured: false,
         summary: "Plateforme terminée pour gérer les offres de stage PFE et les candidatures des étudiants, avec des statistiques Spark et un flux de démonstration.",
         description:
           "Une plateforme web qui gère les stages de fin d'études (PFE) de bout en bout : les entreprises publient des offres, les étudiants candidatent en ligne, les encadrants examinent les candidatures et modifient leur statut, et Apache Spark calcule des statistiques comme les compétences les plus demandées à partir des candidatures. API Spring Boot avec sécurité JWT et frontend Next.js. Elle tourne aussi sous Docker Compose avec un profil Hadoop HDFS optionnel, avec des tests backend, une CI GitHub Actions et un flux de données de démonstration avec des connexions démo étudiant et encadrant.",
@@ -1132,8 +1007,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         organization: "ENSAM Casablanca",
         location: "Casablanca, Maroc",
         description:
-          "Cursus d'excellence axé sur les architectures distribuées, les écosystèmes Big Data (Hadoop, Spark, Kafka), le Machine Learning, le Cloud Computing et les systèmes IoT embarqués.",
-        skills: ["Big Data", "Hadoop", "Spark", "IoT", "Machine Learning", "Docker", "Cloud"],
+          "Cursus d'excellence axé sur les architectures distribuées, les écosystèmes Big Data (Hadoop, Spark, Kafka), le Machine Learning et le Cloud Computing.",
+        skills: ["Big Data", "Hadoop", "Spark", "Machine Learning", "Docker", "Cloud"],
         type: "education",
       },
       {
@@ -1202,20 +1077,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         skills: ["Python", "pandas", "Manipulation de données"],
       },
       {
-        id: "cert-ai-career-readiness",
-        title: "AI Career Readiness",
-        issuer: "ASEAN Digital Academy",
-        date: "octobre 2026",
-        skills: ["Fondamentaux de l'IA", "Préparation professionnelle"],
-      },
-      {
-        id: "cert-efset-english",
-        title: "Certificat d'anglais EF SET — B1 Intermédiaire",
-        issuer: "EF SET",
-        date: "octobre 2026",
-        skills: ["Lecture anglaise C2", "Rédaction anglaise B2"],
-      },
-      {
         id: "cert-aws-academy",
         title: "AWS Academy — Fondamentaux du Cloud",
         issuer: "AWS Academy",
@@ -1234,7 +1095,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
     ui: {
       nav: {
         about: "À propos",
-        now: "En ce moment",
         projects: "Projets",
         skills: "Compétences",
         certifications: "Certifications",
@@ -1243,7 +1103,6 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         connect: "Me Contacter",
       },
       hero: {
-        greeting: "Bonjour, je suis",
         exploreProjects: "Explorer les Projets",
         downloadCv: "Télécharger CV",
         getInTouch: "Prendre Contact",
@@ -1257,14 +1116,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         badgeFullstack: "Développement Logiciel",
         runCliBtn: "Lancer CLI >_",
         liveClockCity: "Casablanca, Maroc 🇲🇦",
-        viewNowBtn: "Ce que je fais en ce moment",
       },
       projects: {
         tag: "Projets à la Une",
         title: "Réalisations",
         titleAccent: "Ingénierie",
         subtitle:
-          "Sélection de systèmes en production, simulations interactives temps réel et architectures distribuées.",
+          "Cinq systèmes phares — déployés, mesurés et accessibles en direct là où ils tournent — suivis du reste des réalisations.",
         filterAll: "Tous les Projets",
         filterData: "Big Data & IA",
         filterSystems: "Systèmes & Simulation",
@@ -1276,6 +1134,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         keyHighlights: "Points Techniques Clés",
         techArchitecture: "Technologies & Architecture",
         challengeTitle: "Dans les coulisses : Le Défi Technique",
+        moreTitle: "Autres Projets",
+        moreSubtitle: "Plateformes d'équipe, ML appliqué et réalisations full-stack.",
       },
       skills: {
         tag: "Compétences Techniques",
@@ -1304,7 +1164,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Entrons en",
         titleAccent: "Contact",
         subtitle:
-          "Que ce soit pour échanger sur les architectures distribuées, explorer une opportunité IA ou Big Data, ou simplement partager un bon thé à la menthe à Casablanca — ma boîte mail est grande ouverte.",
+          "Ouvert à un stage PFE de 6 mois en Data & IA à partir de février 2027 (Casablanca). Pour une opportunité ou un échange technique, ma boîte mail est grande ouverte.",
         directContactTitle: "Coordonnées Directes",
         directContactDesc:
           "Écrivez-moi directement par email ou copiez mon adresse en un clic.",
@@ -1341,12 +1201,13 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         featuredTitle: "RÉALISATIONS À LA UNE :",
         cmdNotFound: "Commande non reconnue",
         inputPlaceholder: "tapez 'help'...",
-        ensamSpecialization: "Spécialisation : Calcul Distribué, écosystèmes Hadoop, Spark, Kafka, MLOps et IoT Embarqué.",
+        ensamSpecialization: "Spécialisation : Calcul Distribué, écosystèmes Hadoop, Spark, Kafka, Machine Learning et architectures Cloud.",
       },
       footer: {
         rights: "Tous droits réservés. Conçu avec Next.js & TypeScript.",
         tagline: "Ingénierie haute performance & échelle distribuée",
         backToTop: "Haut de page",
+        serviceStatus: "État des services",
       },
     },
   },
