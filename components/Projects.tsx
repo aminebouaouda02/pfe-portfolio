@@ -15,7 +15,6 @@ export default function Projects() {
   const categories = [
     { id: "all", label: data.ui.projects.filterAll },
     { id: "data", label: data.ui.projects.filterData },
-    { id: "systems", label: data.ui.projects.filterSystems },
     { id: "fullstack", label: data.ui.projects.filterFullstack },
   ];
 
@@ -24,10 +23,207 @@ export default function Projects() {
       ? data.projects
       : data.projects.filter((p) => p.category === activeCategory);
 
+  const featuredProjects = filteredProjects.filter((p) => p.featured);
+  const moreProjects = filteredProjects.filter((p) => !p.featured);
+
+  const renderCard = (project: Project, compact: boolean) => (
+    <article
+      key={project.id}
+      className="glass-card project-card"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        height: "100%",
+        padding: compact ? "1.4rem" : "2rem",
+        borderRadius: "var(--radius-lg)",
+        position: "relative",
+      }}
+    >
+      <div>
+        {project.image && (
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            style={{
+              width: "100%",
+              aspectRatio: "16 / 10",
+              objectFit: "cover",
+              display: "block",
+              borderRadius: "var(--radius-md)",
+              border: "1px solid var(--border-subtle)",
+              marginBottom: "1.25rem",
+            }}
+          />
+        )}
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            marginBottom: "1.2rem",
+          }}
+        >
+          <span
+            className="badge-pill"
+            style={{ textTransform: "capitalize", fontSize: "0.78rem" }}
+          >
+            <FolderGit2 size={13} /> {project.category}
+          </span>
+
+          {project.featured && (
+            <span
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.3rem",
+                fontSize: "0.78rem",
+                color: "var(--accent-amber)",
+                fontWeight: 600,
+              }}
+            >
+              <Sparkles size={14} /> {data.ui.projects.featuredBadge}
+            </span>
+          )}
+        </div>
+
+        <h3
+          style={{
+            fontSize: compact ? "1.12rem" : "1.35rem",
+            fontWeight: 700,
+            marginBottom: "0.8rem",
+            letterSpacing: "-0.015em",
+          }}
+        >
+          {project.title}
+        </h3>
+
+        <p
+          style={{
+            color: "var(--text-muted)",
+            fontSize: compact ? "0.88rem" : "0.93rem",
+            lineHeight: 1.65,
+            marginBottom: !compact && project.challenge ? "1rem" : "1.5rem",
+          }}
+        >
+          {project.summary}
+        </p>
+
+        {!compact && project.challenge && (
+          <div
+            style={{
+              background: "rgba(245, 158, 11, 0.07)",
+              border: "1px solid rgba(245, 158, 11, 0.22)",
+              borderRadius: "var(--radius-md)",
+              padding: "0.75rem 0.95rem",
+              marginBottom: "1.35rem",
+              fontSize: "0.82rem",
+              lineHeight: 1.5,
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "0.55rem",
+            }}
+          >
+            <Lightbulb
+              size={15}
+              style={{
+                flexShrink: 0,
+                marginTop: "2px",
+                color: "var(--accent-amber)",
+              }}
+            />
+            <span style={{ color: "var(--text-secondary)" }}>
+              <strong style={{ color: "var(--accent-amber)", fontWeight: 600 }}>
+                {data.ui.projects.challengeTitle || "Behind the Build"}:
+              </strong>{" "}
+              {project.challenge}
+            </span>
+          </div>
+        )}
+
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.45rem",
+            marginBottom: "1.8rem",
+          }}
+        >
+          {project.tags.map((tag) => (
+            <span key={tag} className="tech-tag">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          paddingTop: "1.25rem",
+          borderTop: "1px solid var(--border-subtle)",
+        }}
+      >
+        <button
+          onClick={() => setSelectedProject(project)}
+          id={`details-btn-${project.id}`}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "0.4rem",
+            minHeight: "44px",
+            fontSize: "0.85rem",
+            color: "var(--accent-cyan)",
+            fontWeight: 600,
+            transition: "opacity 0.2s",
+          }}
+        >
+          <Info size={15} /> {data.ui.projects.caseStudyBtn}
+        </button>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub Repository"
+              style={{
+                color: "var(--text-muted)",
+                padding: "0.3rem",
+                borderRadius: "6px",
+                transition: "color 0.2s",
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
+            >
+              <GithubIcon size={18} />
+            </a>
+          )}
+
+          {project.demoUrl && (
+            <a
+              href={project.demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+              style={{ padding: "0.45rem 1rem", fontSize: "0.82rem" }}
+            >
+              {data.ui.projects.liveDemoBtn} <ExternalLink size={14} />
+            </a>
+          )}
+        </div>
+      </div>
+    </article>
+  );
+
   return (
     <section id="projects" className="section-wrapper">
       <div className="container">
-        {/* Section Header */}
         <div className="section-header">
           <div className="section-tag">{data.ui.projects.tag}</div>
           <h2 className="section-title">
@@ -38,7 +234,6 @@ export default function Projects() {
           </p>
         </div>
 
-        {/* Filter Pills */}
         <div
           style={{
             display: "flex",
@@ -55,6 +250,7 @@ export default function Projects() {
               id={`filter-${cat.id}`}
               style={{
                 padding: "0.55rem 1.25rem",
+                minHeight: "44px",
                 borderRadius: "var(--radius-full)",
                 fontSize: "0.88rem",
                 fontWeight: 600,
@@ -77,209 +273,30 @@ export default function Projects() {
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <div className="projects-grid">
-          {filteredProjects.map((project) => (
-            <article
-              key={project.id}
-              className="glass-card project-card"
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                justifyContent: "space-between",
-                padding: "2rem",
-                borderRadius: "var(--radius-lg)",
-                position: "relative",
-              }}
+        {featuredProjects.length > 0 && (
+          <div className="projects-grid">
+            {featuredProjects.map((project) => renderCard(project, false))}
+          </div>
+        )}
+
+        {moreProjects.length > 0 && (
+          <>
+            <div
+              className="section-header"
+              style={{ marginTop: "4.5rem", marginBottom: "2.5rem" }}
             >
-              <div>
-                {/* Project screenshot */}
-                {project.image && (
-                  <img
-                    src={project.image}
-                    alt={project.title}
-                    style={{
-                      width: "100%",
-                      height: "auto",
-                      display: "block",
-                      borderRadius: "var(--radius-md)",
-                      border: "1px solid var(--border-subtle)",
-                      marginBottom: "1.25rem",
-                    }}
-                  />
-                )}
-
-                {/* Header row: category + featured badge */}
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    marginBottom: "1.2rem",
-                  }}
-                >
-                  <span
-                    className="badge-pill"
-                    style={{ textTransform: "capitalize", fontSize: "0.78rem" }}
-                  >
-                    <FolderGit2 size={13} /> {project.category}
-                  </span>
-
-                  {project.featured && (
-                    <span
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: "0.3rem",
-                        fontSize: "0.78rem",
-                        color: "var(--accent-amber)",
-                        fontWeight: 600,
-                      }}
-                    >
-                      <Sparkles size={14} /> {data.ui.projects.featuredBadge}
-                    </span>
-                  )}
-                </div>
-
-                {/* Title */}
-                <h3
-                  style={{
-                    fontSize: "1.35rem",
-                    fontWeight: 700,
-                    marginBottom: "0.8rem",
-                    letterSpacing: "-0.015em",
-                  }}
-                >
-                  {project.title}
-                </h3>
-
-                {/* Summary */}
-                <p
-                  style={{
-                    color: "var(--text-muted)",
-                    fontSize: "0.93rem",
-                    lineHeight: 1.65,
-                    marginBottom: project.challenge ? "1rem" : "1.5rem",
-                  }}
-                >
-                  {project.summary}
-                </p>
-
-                {/* Challenge Preview Callout */}
-                {project.challenge && (
-                  <div
-                    style={{
-                      background: "rgba(245, 158, 11, 0.07)",
-                      border: "1px solid rgba(245, 158, 11, 0.22)",
-                      borderRadius: "var(--radius-md)",
-                      padding: "0.75rem 0.95rem",
-                      marginBottom: "1.35rem",
-                      fontSize: "0.82rem",
-                      lineHeight: 1.5,
-                      display: "flex",
-                      alignItems: "flex-start",
-                      gap: "0.55rem",
-                    }}
-                  >
-                    <Lightbulb
-                      size={15}
-                      style={{
-                        flexShrink: 0,
-                        marginTop: "2px",
-                        color: "var(--accent-amber)",
-                      }}
-                    />
-                    <span style={{ color: "var(--text-secondary)" }}>
-                      <strong style={{ color: "var(--accent-amber)", fontWeight: 600 }}>
-                        {data.ui.projects.challengeTitle || "Behind the Build"}:
-                      </strong>{" "}
-                      {project.challenge}
-                    </span>
-                  </div>
-                )}
-
-                {/* Tags */}
-                <div
-                  style={{
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: "0.45rem",
-                    marginBottom: "1.8rem",
-                  }}
-                >
-                  {project.tags.map((tag) => (
-                    <span key={tag} className="tech-tag">
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Action Links */}
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  paddingTop: "1.25rem",
-                  borderTop: "1px solid var(--border-subtle)",
-                }}
-              >
-                <button
-                  onClick={() => setSelectedProject(project)}
-                  id={`details-btn-${project.id}`}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.4rem",
-                    fontSize: "0.85rem",
-                    color: "var(--accent-cyan)",
-                    fontWeight: 600,
-                    transition: "opacity 0.2s",
-                  }}
-                >
-                  <Info size={15} /> {data.ui.projects.caseStudyBtn}
-                </button>
-
-                <div style={{ display: "flex", alignItems: "center", gap: "0.8rem" }}>
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label="GitHub Repository"
-                      style={{
-                        color: "var(--text-muted)",
-                        padding: "0.3rem",
-                        borderRadius: "6px",
-                        transition: "color 0.2s",
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.color = "#fff")}
-                      onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
-                    >
-                      <GithubIcon size={18} />
-                    </a>
-                  )}
-
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-primary"
-                      style={{ padding: "0.45rem 1rem", fontSize: "0.82rem" }}
-                    >
-                      {data.ui.projects.liveDemoBtn} <ExternalLink size={14} />
-                    </a>
-                  )}
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+              <h3 className="section-title" style={{ fontSize: "1.7rem" }}>
+                {data.ui.projects.moreTitle}
+              </h3>
+              <p className="section-subtitle">{data.ui.projects.moreSubtitle}</p>
+            </div>
+            <div className="projects-grid-compact">
+              {moreProjects.map((project) => renderCard(project, true))}
+            </div>
+          </>
+        )}
       </div>
 
-      {/* Modal Dialog */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
@@ -290,11 +307,28 @@ export default function Projects() {
           display: grid;
           grid-template-columns: 1fr;
           gap: 1.75rem;
+          align-items: stretch;
+        }
+
+        .projects-grid-compact {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 1.25rem;
+          align-items: stretch;
         }
 
         @media (min-width: 768px) {
           .projects-grid {
             grid-template-columns: repeat(2, 1fr);
+          }
+          .projects-grid-compact {
+            grid-template-columns: repeat(2, 1fr);
+          }
+        }
+
+        @media (min-width: 1080px) {
+          .projects-grid-compact {
+            grid-template-columns: repeat(3, 1fr);
           }
         }
       `}</style>

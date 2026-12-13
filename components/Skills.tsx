@@ -80,47 +80,16 @@ export default function Skills() {
                 </div>
               </div>
 
-              {/* Skills list with proficiency meters */}
-              <div style={{ display: "flex", flexDirection: "column", gap: "1.2rem" }}>
+              {/* Skills as grouped tags */}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: "0.55rem" }}>
                 {cat.skills.map((skill, sIdx) => (
-                  <div key={sIdx}>
-                    <div
-                      style={{
-                        display: "flex",
-                        justifyContent: "space-between",
-                        fontSize: "0.88rem",
-                        fontWeight: 500,
-                        marginBottom: "0.4rem",
-                      }}
-                    >
-                      <span style={{ color: "var(--text-main)" }}>{skill.name}</span>
-                      <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>
-                        {skill.level}%
-                      </span>
-                    </div>
-
-                    {/* Progress Bar Container */}
-                    <div
-                      style={{
-                        width: "100%",
-                        height: "6px",
-                        backgroundColor: "rgba(255, 255, 255, 0.06)",
-                        borderRadius: "var(--radius-full)",
-                        overflow: "hidden",
-                      }}
-                    >
-                      <div
-                        style={{
-                          width: `${skill.level}%`,
-                          height: "100%",
-                          background: "var(--gradient-accent)",
-                          borderRadius: "var(--radius-full)",
-                          boxShadow: "0 0 10px rgba(56, 189, 248, 0.4)",
-                          transition: "width 1s cubic-bezier(0.16, 1, 0.3, 1)",
-                        }}
-                      />
-                    </div>
-                  </div>
+                  <span
+                    key={sIdx}
+                    className="tech-tag"
+                    style={{ fontSize: "0.85rem", padding: "0.45rem 0.8rem", color: "var(--text-main)" }}
+                  >
+                    {skill.name}
+                  </span>
                 ))}
               </div>
             </div>

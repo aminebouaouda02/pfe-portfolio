@@ -109,7 +109,7 @@ export default function TerminalDrawer({ isOpen, onClose }: TerminalDrawerProps)
             <br />
             💻 Languages: Java, Spring Boot, Flutter, Dart, PHP, Laravel, C/C++, JS
             <br />
-            ☁️ Infra/IoT: Docker, Linux Shell, Git &amp; CI/CD, AWS Academy (Cloud Foundations)
+            ☁️ Infrastructure &amp; Cloud: Docker, Linux Shell, Git &amp; CI/CD, Microsoft Azure, AWS Academy (Cloud Foundations)
           </div>
         );
         break;
@@ -138,7 +138,7 @@ export default function TerminalDrawer({ isOpen, onClose }: TerminalDrawerProps)
             <br />
             &bull; SellSight: Sqoop → HDFS → Hive batch layer for sales analytics
             <br />
-            &bull; FleetSense: HDFS raw telemetry storage, Hive history analytics
+            &bull; PFE Radar: PostgreSQL + Azure AI Search over 1,325 collected offers
             <br />
             &bull; Shop projects: optional HDFS profile in Docker Compose
           </div>
