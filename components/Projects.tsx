@@ -18,13 +18,31 @@ export default function Projects() {
     { id: "fullstack", label: data.ui.projects.filterFullstack },
   ];
 
+  const topProjectIds = [
+    "legal-rag-assistant",
+    "text2sql-data-agent",
+    "vlm-balance-sheet-extraction",
+    "pfe-radar",
+  ];
+  const orderedProjects = [...data.projects].sort((a, b) => {
+    const aRank = topProjectIds.indexOf(a.id);
+    const bRank = topProjectIds.indexOf(b.id);
+    if (aRank !== -1 || bRank !== -1) {
+      return (aRank === -1 ? 99 : aRank) - (bRank === -1 ? 99 : bRank);
+    }
+    return 0;
+  });
   const filteredProjects =
     activeCategory === "all"
-      ? data.projects
-      : data.projects.filter((p) => p.category === activeCategory);
+      ? orderedProjects
+      : orderedProjects.filter((p) => p.category === activeCategory);
 
-  const featuredProjects = filteredProjects.filter((p) => p.featured);
-  const moreProjects = filteredProjects.filter((p) => !p.featured);
+  const featuredProjects = filteredProjects.filter((p) =>
+    topProjectIds.includes(p.id)
+  );
+  const moreProjects = filteredProjects.filter(
+    (p) => !topProjectIds.includes(p.id)
+  );
 
   const renderCard = (project: Project, compact: boolean) => (
     <article
@@ -73,7 +91,7 @@ export default function Projects() {
             <FolderGit2 size={13} /> {project.category}
           </span>
 
-          {project.featured && (
+          {["legal-rag-assistant","text2sql-data-agent","vlm-balance-sheet-extraction","pfe-radar"].includes(project.id) && (
             <span
               style={{
                 display: "inline-flex",
@@ -110,6 +128,19 @@ export default function Projects() {
         >
           {project.summary}
         </p>
+
+        {!compact && project.problem && (
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem", lineHeight: 1.6, marginBottom: "0.75rem" }}>
+            <strong style={{ color: "var(--accent-cyan)" }}>{data.ui.projects.problemTitle}: </strong>
+            {project.problem}
+          </p>
+        )}
+        {!compact && project.result && (
+          <p style={{ color: "var(--text-secondary)", fontSize: "0.88rem", lineHeight: 1.6, marginBottom: "1rem" }}>
+            <strong style={{ color: "var(--accent-emerald)" }}>{data.ui.projects.resultTitle}: </strong>
+            {project.result}
+          </p>
+        )}
 
         {!compact && project.challenge && (
           <div
@@ -194,6 +225,9 @@ export default function Projects() {
               aria-label="GitHub Repository"
               style={{
                 color: "var(--text-muted)",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.35rem",
                 padding: "0.3rem",
                 borderRadius: "6px",
                 transition: "color 0.2s",
@@ -202,6 +236,7 @@ export default function Projects() {
               onMouseLeave={(e) => (e.currentTarget.style.color = "var(--text-muted)")}
             >
               <GithubIcon size={18} />
+              {!compact && <span style={{ fontSize: "0.82rem", fontWeight: 600 }}>GitHub</span>}
             </a>
           )}
 

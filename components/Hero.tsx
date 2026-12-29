@@ -121,21 +121,21 @@ export default function Hero({ onOpenTerminal }: HeroProps) {
 
             {/* CTAs */}
             <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem", marginBottom: "2.5rem" }}>
-              <a href="#projects" id="hero-explore-projects-btn" className="btn-primary">
-                {ui.hero.exploreProjects} <ArrowDown size={17} />
-              </a>
-
               <a
                 href={personal.resumeUrl}
                 download="CV_Amine_Bouaouda.pdf"
                 id="hero-download-cv-btn"
-                className="btn-secondary"
+                className="btn-primary"
               >
                 <FileDown size={17} /> {ui.hero.downloadCv}
               </a>
 
               <a href="#contact" id="hero-contact-btn" className="btn-secondary">
                 <Mail size={17} /> {ui.hero.getInTouch}
+              </a>
+
+              <a href="#projects" id="hero-explore-projects-btn" className="btn-secondary">
+                {ui.hero.exploreProjects} <ArrowDown size={17} />
               </a>
 
               <a
