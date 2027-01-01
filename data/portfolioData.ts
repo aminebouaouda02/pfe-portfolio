@@ -13,6 +13,8 @@ export interface Project {
   image?: string;
   highlights: string[];
   challenge?: string;
+  problem?: string;
+  result?: string;
 }
 
 export interface SkillCategory {
@@ -103,6 +105,8 @@ export interface PortfolioData {
       keyHighlights: string;
       techArchitecture: string;
       challengeTitle: string;
+      problemTitle: string;
+      resultTitle: string;
       moreTitle: string;
       moreSubtitle: string;
     };
@@ -181,7 +185,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       name: "Amine Bouaouda",
       handle: "@aminebouaouda02",
       role: "Data Science, Data Engineering & AI | Final-year Master's in Big Data & IoT @ ENSAM Casablanca",
-      statusBadge: "Master's @ ENSAM Casablanca • Open to a 6-month PFE internship in Data & AI — Feb 2027",
+      statusBadge: "PFE Data/IA Feb 2027, Casablanca • 6-month internship • Master's @ ENSAM Casablanca",
       location: "Casablanca, Morocco",
       email: "aminebouaouda4@gmail.com",
       github: "https://github.com/aminebouaouda02",
@@ -190,7 +194,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       resumeUrl: "/cv-amine-bouaouda.pdf",
       avatar: "/avatar.jpg",
       statusActivity: "Final-year Master's student in Big Data & IoT — open to PFE internships from February 2027",
-      languages: "Arabic (native) · French (fluent) · English (B2 — EnglishScore)",
+      languages: "Arabic (native) · French (fluent) · English: B2 (EnglishScore) / EF SET B1, Reading C2",
       motto: "Simplicity in design, resilience at distributed scale.",
     },
 
@@ -270,6 +274,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "96% execution accuracy measured on a 25-question evaluation set",
           "46 automated tests; deployed live on PostgreSQL",
         ],
+        problem: "Business users need answers from data without writing SQL, but an LLM must never be trusted to run arbitrary queries.",
+        result: "24/25 evaluation questions correct (96%); 46 automated tests; SELECT-only, read-only execution.",
         challenge:
           "Making an LLM touch a database safely: the model proposes, but a deterministic guard and a read-only role decide — and the one remaining evaluation failure is a tie-ordering artifact, documented rather than hidden.",
       },
@@ -291,6 +297,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Azure AI Search with silent SQL fallback; secrets resolved from Key Vault via managed identity",
           "100 automated tests, green locally and on the VM",
         ],
+        problem: "Moroccan PFE offers are scattered across public sites, so finding and comparing them manually is slow and incomplete.",
+        result: "1,325 offers indexed; automated daily collection on Microsoft Azure; 100 automated tests.",
         challenge:
           "Sources that fight back: one major site blocks every datacenter IP, so the design keeps only fully automated sources that the VM can reach itself — the frozen stock stays, collection continues where it is reliable.",
       },
@@ -312,6 +320,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Answers grounded in retrieved articles, with mandatory citations and a strict refusal when the text does not answer",
           "Deployed live (Streamlit), with a fallback to the previous retrieval if the upgraded one fails",
         ],
+        problem: "Finding the exact article in the Moroccan Labor Code is slow, and a legal answer without its source article is not trustworthy.",
+        result: "578 articles indexed; mandatory citations; Article 14 ranked first on the trial-period test question.",
         challenge:
           "Legal text punishes vague retrieval: chunking had to follow the law's own structure — one chunk per article — so a citation always points at the exact article that answers the question.",
       },
@@ -324,6 +334,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         description:
           "A computer-vision project that reads a scanned Moroccan balance sheet (SAFACAR NORD, CGNC layout) and turns it into structured JSON. Two vision-language models were compared head-to-head on the same document — a Nemotron vision model and Qwen 2.5-VL 7B — and their outputs validated line by line: 80 line items extracted with 100% precision on the evaluated sample, and the extracted totals reconcile exactly with the printed ones (0.00 DH difference). Built during the OpenCV University VLM Bootcamp (Certificate of Excellence, 100%).",
         tags: ["Python", "VLM", "Nemotron", "Qwen-VL", "OpenCV", "JSON"],
+        demoUrl: "http://130.110.246.177:8503",
         githubUrl: "https://github.com/aminebouaouda02/Extraction_Bilans_using_VLM",
         image: "/projects/vlm-extraction.svg",
         highlights: [
@@ -332,6 +343,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Two VLMs compared on the same document (Nemotron vs Qwen 2.5-VL 7B)",
           "OpenCV University VLM Bootcamp project — Certificate of Excellence (100%)",
         ],
+        problem: "Moroccan CGNC balance sheets arrive as scanned grids; manual transcription into structured data is slow and error-prone.",
+        result: "80 line items extracted; 100% precision on the evaluated sample; totals reconciled to 0.00 DH.",
         challenge:
           "A balance sheet is a grid, not a paragraph: the model has to keep every figure attached to the right line and column, because a single shifted cell silently breaks the totals — the reconciliation check is what makes the extraction trustworthy.",
       },
@@ -339,7 +352,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         id: "talentscope-maroc",
         title: "TalentScope Maroc — Power BI Dashboard",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "Power BI dashboard over 1,364 real Moroccan PFE internship offers: star schema, DAX measures, and market KPIs — 634 companies, 34 cities, Casablanca at 53.08% of offers.",
         description:
           "A business-intelligence view of the Moroccan PFE internship market, built on 1,364 real offers collected by PFE Radar and prepared in Python (pandas). The Power BI model follows a star schema (fact offers, dimension tables for company, city, sector and skills) with DAX measures for the headline KPIs: offer volume, 634 recruiting companies, 34 cities after cleaning, and Casablanca's 53.08% share. Published in Power BI Service with an overview page of KPI cards and trends — the same approach as HR dashboards (headcount, recruitment, turnover).",
@@ -604,7 +617,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Engineering",
         titleAccent: "Showcase",
         subtitle:
-          "Five flagship systems — deployed, measured, and linked live where they run — followed by the rest of the work.",
+          "Four flagship projects first — Legal RAG, Text-to-SQL, VLM and PFE Radar — each with its problem, live demo, GitHub, stack and measured result. The remaining projects are archived below.",
         filterAll: "All Projects",
         filterData: "Big Data & ML",
         filterSystems: "Systems & Simulation",
@@ -616,8 +629,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         keyHighlights: "Key Technical Highlights",
         techArchitecture: "Technologies & Architecture",
         challengeTitle: "Behind the Build: Key Engineering Challenge",
-        moreTitle: "More Projects",
-        moreSubtitle: "Team platforms, applied ML, and full-stack builds.",
+        problemTitle: "Problem",
+        resultTitle: "Measured result",
+        moreTitle: "Archive — More Projects",
+        moreSubtitle: "Team platforms, applied ML, and full-stack builds, kept below the four flagship projects.",
       },
       skills: {
         tag: "Technical Competencies",
@@ -699,7 +714,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       name: "Amine Bouaouda",
       handle: "@aminebouaouda02",
       role: "Data Science, Data Engineering & IA | Master Big Data & IoT (dernière année) @ ENSAM Casablanca",
-      statusBadge: "Master BDIoT @ ENSAM Casablanca • Ouvert à un stage PFE de 6 mois en Data & IA — fév. 2027",
+      statusBadge: "PFE Data/IA Feb 2027, Casablanca • Stage de 6 mois • Master BDIoT @ ENSAM Casablanca",
       location: "Casablanca, Maroc",
       email: "aminebouaouda4@gmail.com",
       github: "https://github.com/aminebouaouda02",
@@ -708,7 +723,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
       resumeUrl: "/cv-amine-bouaouda.pdf",
       avatar: "/avatar.jpg",
       statusActivity: "Étudiant en dernière année de Master Big Data & IoT — ouvert aux stages PFE dès février 2027",
-      languages: "Arabe (langue maternelle) · Français (courant) · Anglais (B2 — EnglishScore)",
+      languages: "Arabe (langue maternelle) · Français (courant) · Anglais : B2 (EnglishScore) / EF SET B1, Reading C2",
       motto: "Simplicité dans la conception, résilience à l'échelle distribuée.",
     },
 
@@ -788,6 +803,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "96 % d'exactitude d'exécution mesurée sur un jeu d'évaluation de 25 questions",
           "46 tests automatisés ; déployé en ligne sur PostgreSQL",
         ],
+        problem: "Les utilisateurs métier veulent des réponses sans écrire de SQL, mais un LLM ne doit jamais exécuter de requêtes arbitraires.",
+        result: "24/25 questions d’évaluation correctes (96 %) ; 46 tests automatisés ; exécution SELECT uniquement en lecture seule.",
         challenge:
           "Faire toucher une base de données par un LLM en toute sécurité : le modèle propose, mais un garde-fou déterministe et un rôle en lecture seule décident — et le seul échec restant de l'évaluation est un artefact d'égalité dans le tri, documenté plutôt que caché.",
       },
@@ -809,6 +826,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Azure AI Search avec repli SQL silencieux ; secrets résolus depuis Key Vault via identité managée",
           "100 tests automatisés, verts en local et sur la VM",
         ],
+        problem: "Les offres de stage PFE au Maroc sont dispersées sur des sites publics ; les trouver et les comparer manuellement est lent et incomplet.",
+        result: "1 325 offres indexées ; collecte quotidienne automatisée sur Microsoft Azure ; 100 tests automatisés.",
         challenge:
           "Des sources qui résistent : un grand site bloque toutes les IP de datacenter, donc le design ne garde que des sources entièrement automatisées que la VM peut atteindre elle-même — le stock figé reste, la collecte continue là où elle est fiable.",
       },
@@ -830,6 +849,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Réponses ancrées dans les articles retrouvés, citations obligatoires et refus strict quand le texte ne répond pas",
           "Déployé en ligne (Streamlit) avec repli sur l'ancienne recherche si la nouvelle échoue",
         ],
+        problem: "Trouver l’article exact dans le Code du travail marocain est lent, et une réponse juridique sans son article source n’est pas fiable.",
+        result: "578 articles indexés ; citations obligatoires ; Article 14 classé premier sur la question test de la période d’essai.",
         challenge:
           "Le texte juridique punit la recherche approximative : le découpage devait suivre la structure propre de la loi — un segment par article — pour qu'une citation pointe toujours sur l'article exact qui répond à la question.",
       },
@@ -842,6 +863,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         description:
           "Un projet de vision par ordinateur qui lit un bilan marocain scanné (SAFACAR NORD, présentation CGNC) et le transforme en JSON structuré. Deux modèles vision-langage ont été comparés face à face sur le même document — un modèle de vision Nemotron et Qwen 2.5-VL 7B — et leurs sorties validées ligne par ligne : 80 postes extraits avec 100 % de précision sur l'échantillon évalué, et les totaux extraits se réconcilient exactement avec les totaux imprimés (0,00 DH d'écart). Réalisé pendant le Bootcamp VLM d'OpenCV University (Certificat d'Excellence, 100 %).",
         tags: ["Python", "VLM", "Nemotron", "Qwen-VL", "OpenCV", "JSON"],
+        demoUrl: "http://130.110.246.177:8503",
         githubUrl: "https://github.com/aminebouaouda02/Extraction_Bilans_using_VLM",
         image: "/projects/vlm-extraction.svg",
         highlights: [
@@ -850,6 +872,8 @@ export const portfolioData: Record<Locale, PortfolioData> = {
           "Deux VLM comparés sur le même document (Nemotron contre Qwen 2.5-VL 7B)",
           "Projet du Bootcamp VLM d'OpenCV University — Certificat d'Excellence (100 %)",
         ],
+        problem: "Les bilans marocains au format CGNC arrivent en grilles scannées ; la transcription manuelle en données structurées est lente et source d’erreurs.",
+        result: "80 postes extraits ; 100 % de précision sur l’échantillon évalué ; totaux réconciliés à 0,00 DH.",
         challenge:
           "Un bilan est une grille, pas un paragraphe : le modèle doit garder chaque chiffre attaché à la bonne ligne et à la bonne colonne, car une seule cellule décalée casse silencieusement les totaux — c'est le contrôle de réconciliation qui rend l'extraction digne de confiance.",
       },
@@ -857,7 +881,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         id: "talentscope-maroc",
         title: "TalentScope Maroc — Tableau de bord Power BI",
         category: "data",
-        featured: true,
+        featured: false,
         summary: "Tableau de bord Power BI sur 1 364 offres réelles de stage PFE au Maroc : modèle en étoile, mesures DAX et KPI de marché — 634 entreprises, 34 villes, Casablanca à 53,08 % des offres.",
         description:
           "Une vision décisionnelle du marché marocain des stages PFE, construite sur 1 364 offres réelles collectées par PFE Radar et préparées en Python (pandas). Le modèle Power BI suit un schéma en étoile (table de faits des offres, dimensions entreprise, ville, secteur et compétences) avec des mesures DAX pour les KPI principaux : volume d'offres, 634 entreprises recruteuses, 34 villes après nettoyage, et la part de Casablanca à 53,08 %. Publié dans Power BI Service avec une page de vue d'ensemble (cartes KPI et tendances) — la même démarche que des tableaux de bord RH (effectifs, recrutement, turnover).",
@@ -1122,7 +1146,7 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         title: "Réalisations",
         titleAccent: "Ingénierie",
         subtitle:
-          "Cinq systèmes phares — déployés, mesurés et accessibles en direct là où ils tournent — suivis du reste des réalisations.",
+          "Quatre projets phares d’abord — Legal RAG, Text-to-SQL, VLM et PFE Radar — chacun avec son problème, sa démo, GitHub, sa stack et son résultat mesuré. Les autres projets sont archivés ci-dessous.",
         filterAll: "Tous les Projets",
         filterData: "Big Data & IA",
         filterSystems: "Systèmes & Simulation",
@@ -1134,8 +1158,10 @@ export const portfolioData: Record<Locale, PortfolioData> = {
         keyHighlights: "Points Techniques Clés",
         techArchitecture: "Technologies & Architecture",
         challengeTitle: "Dans les coulisses : Le Défi Technique",
-        moreTitle: "Autres Projets",
-        moreSubtitle: "Plateformes d'équipe, ML appliqué et réalisations full-stack.",
+        problemTitle: "Problème",
+        resultTitle: "Résultat mesuré",
+        moreTitle: "Archive — Autres Projets",
+        moreSubtitle: "Plateformes d'équipe, ML appliqué et réalisations full-stack, conservées sous les quatre projets phares.",
       },
       skills: {
         tag: "Compétences Techniques",
